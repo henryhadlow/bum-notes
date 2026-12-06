@@ -1,0 +1,11 @@
+{
+  "name": "head-shoulders-knees-and-keys",
+  "version": "0.1.0",
+  "description": "A keyboard where every key sings a different body part.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  }
+}

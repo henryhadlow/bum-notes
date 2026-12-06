@@ -1,0 +1,96 @@
+{
+  "anchors": [40, 49, 58, 67],
+  "voices": {
+    "giant": { "label": "The Giant", "face": "🧌", "from": 36, "to": 47, "models": ["en_GB-alan-medium"] },
+    "dad": { "label": "The Dad", "face": "👨", "from": 48, "to": 59, "models": ["en_GB-alan-medium"], "formant": 1.12 },
+    "mum": { "label": "The Mum", "face": "👩", "from": 60, "to": 72, "models": ["en_GB-cori-high", "en_GB-alba-medium", "en_GB-jenny_dioco-medium"] }
+  },
+  "keys": [
+    { "note": 36, "word": "armpit", "emoji": "🙋" },
+    { "note": 37, "word": "guts", "emoji": "🌀" },
+    { "note": 38, "word": "chin", "emoji": "🧔" },
+    { "note": 39, "word": "spleen", "emoji": "🫘" },
+    { "note": 40, "word": "bum", "emoji": "🍑" },
+    { "note": 41, "word": "thumb", "emoji": "👍" },
+    { "note": 42, "word": "tonsils", "emoji": "😮" },
+    { "note": 43, "word": "willy", "emoji": "🙈" },
+    { "note": 44, "word": "skeleton", "emoji": "💀" },
+    { "note": 45, "word": "elbow", "emoji": "💪" },
+    { "note": 46, "word": "funny bone", "emoji": "🦴" },
+    { "note": 47, "word": "belly button", "emoji": "🔘" },
+
+    { "note": 48, "word": "tummy", "emoji": "😋" },
+    { "note": 49, "word": "kneecap", "emoji": "🦿" },
+    { "note": 50, "word": "feet", "emoji": "👣" },
+    { "note": 51, "word": "ankle", "emoji": "🧦" },
+    { "note": 52, "word": "toes", "emoji": "🦶" },
+    { "note": 53, "word": "hand", "emoji": "✋" },
+    { "note": 54, "word": "knees", "emoji": "🦵" },
+    { "note": 55, "word": "head", "emoji": "🙂" },
+    { "note": 56, "word": "knuckle", "emoji": "✊" },
+    { "note": 57, "word": "shoulders", "emoji": "🤷" },
+    { "note": 58, "word": "eyebrow", "emoji": "🤨" },
+    { "note": 59, "word": "finger", "emoji": "☝️" },
+
+    { "note": 60, "word": "eyes", "emoji": "👀" },
+    { "note": 61, "word": "eyeball", "emoji": "👁️" },
+    { "note": 62, "word": "tongue", "emoji": "👅" },
+    { "note": 63, "word": "earlobe", "emoji": "🦻" },
+    { "note": 64, "word": "ears", "emoji": "👂" },
+    { "note": 65, "word": "nostril", "emoji": "🐽" },
+    { "note": 66, "word": "wobbly tooth", "emoji": "🦷" },
+    { "note": 67, "word": "mouth", "emoji": "👄" },
+    { "note": 68, "word": "moustache", "emoji": "🥸" },
+    { "note": 69, "word": "pinky", "emoji": "🤙" },
+    { "note": 70, "word": "brain", "emoji": "🧠" },
+    { "note": 71, "word": "teeth", "emoji": "😁" },
+    { "note": 72, "word": "nose", "emoji": "👃" }
+  ],
+  "songs": [
+    {
+      "id": "hskt",
+      "title": "Head, Shoulders, Knees and Toes",
+      "emoji": "🙂",
+      "bpm": 100,
+      "note": "\"Hand\" stands in for \"and\". Knees, hand, toes are three keys in a row, walking down.",
+      "lines": [
+        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 2]],
+        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1.5]],
+        [["hand", 0.5], ["eyes", 1], ["hand", 0.5], ["ears", 1], ["hand", 0.5], ["mouth", 1], ["hand", 0.5], ["nose", 3]],
+        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 2]]
+      ]
+    },
+    {
+      "id": "jingle",
+      "title": "Jingle Bums",
+      "emoji": "🍑",
+      "bpm": 138,
+      "note": "Jingle Bells on the five lowest white keys. It is nearly all one key.",
+      "lines": [
+        [["bum", 1], ["bum", 1], ["bum", 2], ["bum", 1], ["bum", 1], ["bum", 2]],
+        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["chin", 0.5], ["bum", 4]],
+        [["thumb", 1], ["thumb", 1], ["thumb", 1.5], ["thumb", 0.5], ["thumb", 1], ["bum", 1], ["bum", 1], ["bum", 0.5], ["bum", 0.5]],
+        [["bum", 1], ["chin", 1], ["chin", 1], ["bum", 1], ["chin", 2], ["willy", 2]],
+        [["bum", 1], ["bum", 1], ["bum", 2], ["bum", 1], ["bum", 1], ["bum", 2]],
+        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["chin", 0.5], ["bum", 4]],
+        [["thumb", 1], ["thumb", 1], ["thumb", 1.5], ["thumb", 0.5], ["thumb", 1], ["bum", 1], ["bum", 1], ["bum", 0.5], ["bum", 0.5]],
+        [["willy", 1], ["willy", 1], ["thumb", 1], ["chin", 1], ["armpit", 4]]
+      ]
+    },
+    {
+      "id": "twinkle",
+      "title": "Twinkle Twinkle Little Bum",
+      "emoji": "⭐",
+      "bpm": 112,
+      "note": "Twinkle Twinkle on the six lowest white keys.",
+      "lines": [
+        [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
+        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 1], ["chin", 1], ["armpit", 2]],
+        [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 2]],
+        [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 2]],
+        [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
+        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 1], ["chin", 1], ["armpit", 2]]
+      ]
+    }
+  ]
+}

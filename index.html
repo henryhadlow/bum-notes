@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Head, Shoulders, Knees &amp; Keys</title>
+  <meta name="description" content="A keyboard where every key sings a different body part.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎹%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="start" id="start">
+    <div class="start-card">
+      <p class="start-emoji" aria-hidden="true">🙂 🤷 🦵 🦶</p>
+      <h1>Head, Shoulders, Knees <span class="amp">&amp;</span> Keys</h1>
+      <p>Every key sings a different body part.</p>
+      <button class="big-button" id="startBtn" type="button">Start the show</button>
+      <p class="start-small">Plug the keyboard in first if you have one. Sound on!</p>
+    </div>
+  </div>
+
+  <header class="top">
+    <h1>Head, Shoulders, Knees <span class="amp">&amp;</span> Keys</h1>
+    <div class="midi">
+      <span class="dot" id="midiDot" aria-hidden="true"></span>
+      <span id="midiText">No keyboard yet</span>
+      <button class="button small" id="midiBtn" type="button">Connect keyboard</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+      <p class="banner" id="banner" hidden></p>
+      <div class="big" id="big">
+        <span class="big-emoji" id="bigEmoji">🎹</span>
+        <span class="big-word" id="bigWord">Press any key</span>
+      </div>
+      <div class="singers" id="singers" aria-hidden="true"></div>
+    </section>
+
+    <section class="keyboard-wrap" aria-label="Keyboard">
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Silly pads</h2>
+      <div class="pads" id="pads"></div>
+    </section>
+
+    <div class="columns">
+      <section class="panel">
+        <h2>Song book</h2>
+        <div class="tabs" id="songTabs"></div>
+        <p class="song-note" id="songNote"></p>
+        <div class="lyrics" id="lyrics"></div>
+        <div class="row">
+          <button class="button" id="showBtn" type="button">▶ Show me</button>
+          <button class="button" id="turnBtn" type="button">☝️ My turn</button>
+          <button class="button quiet" id="stopBtn" type="button" hidden>■ Stop</button>
+        </div>
+      </section>
+
+      <section class="panel">
+      <h2>Box of tricks</h2>
+      <div class="tricks">
+        <div class="trick">
+          <h3>What the keys sing</h3>
+          <div class="modes" id="modes">
+            <button class="button mode" data-mode="parts" type="button">🧍 Body parts</button>
+            <span class="mode-group">
+              <button class="button mode" data-mode="one" type="button">📣 Every key says</button>
+              <select id="oneWord" aria-label="Word for every key"></select>
+            </span>
+            <button class="button mode" data-mode="shuffle" type="button">🔀 Shuffle</button>
+            <span class="mode-group">
+              <button class="button mode" data-mode="mine" type="button" disabled>🎤 My sound</button>
+              <button class="button record" id="recordBtn" type="button">⏺ Record</button>
+            </span>
+          </div>
+          <p class="help" id="modeHelp"></p>
+        </div>
+
+        <div class="trick">
+          <h3>Knobs</h3>
+          <div class="sliders" id="sliders"></div>
+        </div>
+
+        <div class="trick">
+          <h3>Games</h3>
+          <div class="row">
+            <button class="button" id="findBtn" type="button">🔍 Find it!</button>
+            <label class="check"><input type="checkbox" id="hideWords"> Hide the words</label>
+          </div>
+          <p class="help" id="gameHelp">Find it! hides the words and asks for a body part. Keep pressing keys until you find it.</p>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <details class="panel setup">
+      <summary>Setting up</summary>
+      <div class="setup-grid">
+        <div>
+          <h3>Keyboard octave</h3>
+          <p class="help">If the wrong words come out of your keyboard, or some keys repeat, press the button and then the lowest key on your keyboard.</p>
+          <div class="row">
+            <button class="button small" id="lowestBtn" type="button">Find my lowest key</button>
+            <button class="button small" id="shiftDown" type="button" aria-label="Octave down">−</button>
+            <output id="shiftValue">0</output>
+            <button class="button small" id="shiftUp" type="button" aria-label="Octave up">+</button>
+          </div>
+        </div>
+        <div>
+          <h3>Knobs and pads</h3>
+          <p class="help">If a knob or pad on your keyboard does nothing, press Teach, click a slider or pad here, then move the knob or hit the pad.</p>
+          <div class="row">
+            <button class="button small" id="learnBtn" type="button">Teach</button>
+            <button class="button small quiet" id="resetBtn" type="button">Forget everything taught</button>
+          </div>
+          <p class="help" id="learnHelp"></p>
+        </div>
+        <div>
+          <h3>No keyboard?</h3>
+          <p class="help">Click or tap the keys, or type: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> and on. <kbd>Z</kbd> and <kbd>X</kbd> move down and up an octave. <kbd>1</kbd> to <kbd>8</kbd> hit the pads, with <kbd>Shift</kbd> for the second row.</p>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

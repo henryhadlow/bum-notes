@@ -8,7 +8,7 @@
   "keys": [
     { "note": 36, "word": "armpit", "emoji": "🙋" },
     { "note": 37, "word": "guts", "emoji": "🌀" },
-    { "note": 38, "word": "chin", "emoji": "🧔" },
+    { "note": 38, "word": "cheek", "emoji": "😊" },
     { "note": 39, "word": "spleen", "emoji": "🫘" },
     { "note": 40, "word": "bum", "emoji": "🍑" },
     { "note": 41, "word": "thumb", "emoji": "👍" },
@@ -68,13 +68,13 @@
       "note": "Jingle Bells on the five lowest white keys. It is nearly all one key.",
       "lines": [
         [["bum", 1], ["bum", 1], ["bum", 2], ["bum", 1], ["bum", 1], ["bum", 2]],
-        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["chin", 0.5], ["bum", 4]],
+        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["cheek", 0.5], ["bum", 4]],
         [["thumb", 1], ["thumb", 1], ["thumb", 1.5], ["thumb", 0.5], ["thumb", 1], ["bum", 1], ["bum", 1], ["bum", 0.5], ["bum", 0.5]],
-        [["bum", 1], ["chin", 1], ["chin", 1], ["bum", 1], ["chin", 2], ["willy", 2]],
+        [["bum", 1], ["cheek", 1], ["cheek", 1], ["bum", 1], ["cheek", 2], ["willy", 2]],
         [["bum", 1], ["bum", 1], ["bum", 2], ["bum", 1], ["bum", 1], ["bum", 2]],
-        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["chin", 0.5], ["bum", 4]],
+        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["cheek", 0.5], ["bum", 4]],
         [["thumb", 1], ["thumb", 1], ["thumb", 1.5], ["thumb", 0.5], ["thumb", 1], ["bum", 1], ["bum", 1], ["bum", 0.5], ["bum", 0.5]],
-        [["willy", 1], ["willy", 1], ["thumb", 1], ["chin", 1], ["armpit", 4]]
+        [["willy", 1], ["willy", 1], ["thumb", 1], ["cheek", 1], ["armpit", 4]]
       ]
     },
     {
@@ -85,11 +85,11 @@
       "note": "Twinkle Twinkle on the six lowest white keys.",
       "lines": [
         [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
-        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 1], ["chin", 1], ["armpit", 2]],
-        [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 2]],
-        [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 2]],
+        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["armpit", 2]],
+        [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 2]],
+        [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 2]],
         [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
-        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["chin", 1], ["chin", 1], ["armpit", 2]]
+        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["armpit", 2]]
       ]
     }
   ]

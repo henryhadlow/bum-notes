@@ -38,7 +38,7 @@ the bottom octave, the Dad the middle, the Mum the top.
 
 | | C | C♯ | D | D♯ | E | F | F♯ | G | G♯ | A | A♯ | B |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Giant** (C2) | armpit | guts | chin | spleen | **bum** | thumb | tonsils | **willy** | skeleton | elbow | funny bone | belly button |
+| **Giant** (C2) | armpit | guts | cheek | spleen | **bum** | thumb | tonsils | **willy** | skeleton | elbow | funny bone | belly button |
 | **Dad** (C3) | tummy | kneecap | feet | ankle | **toes** | hand | **knees** | **head** | knuckle | **shoulders** | eyebrow | finger |
 | **Mum** (C4) | **eyes** | eyeball | tongue | earlobe | **ears** | nostril | wobbly tooth | **mouth** | moustache | pinky | brain | teeth |
 
@@ -58,7 +58,7 @@ walking down.
 E, G and the top C.
 
 The bottom octave is laid out for Jingle Bells in C, which is almost all E:
-*bum bum bum, bum bum bum, bum willy armpit chin bum*.
+*bum bum bum, bum bum bum, bum willy armpit cheek bum*.
 
 ## Song book
 
@@ -68,7 +68,7 @@ light up yellow and wait for you.
 | Song | Keys | What comes out |
 |---|---|---|
 | Head, Shoulders, Knees and Toes | middle and top octaves | Head, shoulders, knees, hand, toes, knees, hand, toes… |
-| Jingle Bums | the five lowest white keys | Bum bum bum, bum bum bum, bum willy armpit chin bum… |
+| Jingle Bums | the five lowest white keys | Bum bum bum, bum bum bum, bum willy armpit cheek bum… |
 | Twinkle Twinkle Little Bum | the six lowest white keys | Armpit armpit willy willy elbow elbow willy… |
 
 Songs live in `words.json` as lists of `[word, beats]`.

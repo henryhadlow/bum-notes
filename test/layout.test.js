@@ -24,7 +24,7 @@ test('the song words sit on the notes of the tune', () => {
   // Eyes, ears, mouth and nose climb a C major chord to the top key.
   assert.deepEqual(['eyes', 'ears', 'mouth', 'nose'].map(noteOf), [60, 64, 67, 72]);
   // Jingle Bells in C on the bottom octave: E is bum, G is willy.
-  assert.deepEqual(['armpit', 'chin', 'bum', 'thumb', 'willy'].map(noteOf), [36, 38, 40, 41, 43]);
+  assert.deepEqual(['armpit', 'cheek', 'bum', 'thumb', 'willy'].map(noteOf), [36, 38, 40, 41, 43]);
 });
 
 test('songs only use words that are on the keyboard', () => {

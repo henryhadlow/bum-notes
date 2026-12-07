@@ -10,8 +10,7 @@ start out as robots; the [recording booth](#recording-booth) swaps them for
 your own.
 
 (A "bum note" is what British musicians call a wrong one. Here they are all
-bum notes. The project began as *Head, Shoulders, Knees & Keys*, which is why
-the repository is still called that.)
+bum notes.)
 
 ## Run it
 

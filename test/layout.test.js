@@ -85,3 +85,29 @@ test('sixteen pads, each with a name and a picture', () => {
   assert.equal(new Set(SILLIES.map((s) => s.id)).size, 16);
   for (const s of SILLIES) assert.ok(s.name && s.emoji && typeof s.play === 'function');
 });
+
+test('every pad has a real recording, and a line saying whose it is', () => {
+  const credits = readFileSync(new URL('../sounds/CREDITS.md', import.meta.url), 'utf8');
+  for (const s of SILLIES) {
+    assert.ok(existsSync(new URL(`../sounds/${s.id}.wav`, import.meta.url)), `sounds/${s.id}.wav`);
+    assert.ok(credits.includes(`\`${s.id}.wav\``), `credit for ${s.id}`);
+  }
+});
+
+test('a key sings our own take when there is one', async () => {
+  const played = [];
+  const sound = { load: async () => 'robot', play: (buffer) => played.push(buffer) };
+  const ours = new Choir(config, sound);
+  ours.family = { buffer: (word, note) => (word === 'bum' ? `our ${word} on ${note}` : null) };
+  await ours.sing(40);
+  await ours.sing(43);
+  ours.setMode('one', 'bum');
+  await ours.sing(72);
+  assert.deepEqual(played, ['our bum on 40', 'robot', 'our bum on 72']);
+});
+
+test('the voices file that ships with the page is one the booth can read', () => {
+  const file = JSON.parse(readFileSync(new URL('../recordings.json', import.meta.url)));
+  assert.ok(Array.isArray(file.takes));
+  for (const take of file.takes) assert.ok(noteOf(take.word) && take.rate && take.wav, take.word);
+});

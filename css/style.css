@@ -391,6 +391,50 @@ body.learning .waiting { outline: 4px solid var(--mum) !important; animation: th
 output { min-width: 2ch; text-align: center; font-weight: 800; font-size: 18px; }
 kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; background: var(--paper); border: 2px solid var(--ink); border-radius: 6px; }
 
+/* ---- recording booth ---- */
+
+.booth-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.booth-head h2 { margin: 0; }
+.booth-count { flex: 1; font-size: 15px; font-weight: 700; color: var(--soft); }
+.booth-live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 14px 24px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--mum-pale);
+  border: var(--edge);
+  border-radius: 14px;
+}
+@media (max-width: 800px) { .booth-live { grid-template-columns: minmax(0, 1fr); } }
+.booth-steps { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.6; }
+.booth-status { min-height: 2.6em; font-size: clamp(17px, 2vw, 22px); font-weight: 800; line-height: 1.3; }
+.booth-now { display: grid; gap: 10px; justify-items: start; }
+.meter { width: 100%; height: 16px; background: #fff; border: var(--edge); border-radius: 10px; overflow: hidden; }
+.meter span { display: block; width: 0; height: 100%; background: var(--dad); }
+.booth.listening .meter span { background: var(--mum); }
+.booth.listening .booth-live { background: #ffc9d2; }
+.booth-tools { margin-top: 14px; }
+
+/* A key that sings in one of our own voices. */
+.key.ours::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  pointer-events: none;
+}
+.key.black.ours::after { top: auto; bottom: 6px; right: calc(50% - 7px); }
+
+.pad.own { background: var(--dad-pale); }
+.pad.drop { outline: 4px dashed var(--giant); outline-offset: 2px; }
+
 /* ---- motion ---- */
 
 @keyframes pop { from { transform: scale(0.6) rotate(-4deg); } to { transform: scale(1) rotate(0); } }

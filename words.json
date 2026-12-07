@@ -48,19 +48,6 @@
   ],
   "songs": [
     {
-      "id": "hskt",
-      "title": "Head, Shoulders, Knees and Toes",
-      "emoji": "🙂",
-      "bpm": 100,
-      "note": "\"Hand\" stands in for \"and\". Knees, hand, toes are three keys in a row, walking down.",
-      "lines": [
-        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 2]],
-        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1.5]],
-        [["hand", 0.5], ["eyes", 1], ["hand", 0.5], ["ears", 1], ["hand", 0.5], ["mouth", 1], ["hand", 0.5], ["nose", 3]],
-        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 2]]
-      ]
-    },
-    {
       "id": "jingle",
       "title": "Jingle Bums",
       "emoji": "🍑",
@@ -90,6 +77,19 @@
         [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 2]],
         [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
         [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["armpit", 2]]
+      ]
+    },
+    {
+      "id": "hskt",
+      "title": "Head, Shoulders, Knees and Toes",
+      "emoji": "🙂",
+      "bpm": 100,
+      "note": "\"Hand\" stands in for \"and\". Knees, hand, toes are three keys in a row, walking down.",
+      "lines": [
+        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 2]],
+        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1.5]],
+        [["hand", 0.5], ["eyes", 1], ["hand", 0.5], ["ears", 1], ["hand", 0.5], ["mouth", 1], ["hand", 0.5], ["nose", 3]],
+        [["head", 2], ["shoulders", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 1], ["knees", 0.5], ["hand", 0.5], ["toes", 2]]
       ]
     }
   ]

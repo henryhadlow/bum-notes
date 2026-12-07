@@ -48,6 +48,35 @@
       <div class="pads" id="pads"></div>
     </section>
 
+    <section class="panel booth" id="booth">
+      <div class="booth-head">
+        <h2>Recording booth</h2>
+        <p class="booth-count" id="boothCount"></p>
+        <button class="button record" id="boothBtn" type="button">🎙️ Open the booth</button>
+      </div>
+      <p class="help" id="boothIntro">Swap the robot singers for your own voices. Record a word and it goes on its key, tuned to that key's note. Sing it or just say it.</p>
+      <div class="booth-live" id="boothLive" hidden>
+        <ol class="booth-steps">
+          <li><b>Hold</b> a key to hear its note.</li>
+          <li><b>Let go</b> and sing its word.</li>
+          <li><b>Listen.</b> Same key again to redo it.</li>
+        </ol>
+        <div class="booth-now">
+          <p class="booth-status" id="boothStatus" aria-live="polite"></p>
+          <div class="meter" aria-hidden="true"><span id="boothMeter"></span></div>
+          <button class="button small quiet" id="boothRub" type="button" hidden>Rub out</button>
+        </div>
+      </div>
+      <div class="row booth-tools">
+        <label class="check"><input type="checkbox" id="oursOn" checked> Sing in our voices</label>
+        <button class="button small" id="boothSave" type="button">💾 Save our voices to a file</button>
+        <button class="button small" id="boothLoad" type="button">📂 Load a voices file</button>
+        <input type="file" id="boothFile" accept=".json,application/json" hidden>
+        <button class="button small quiet" id="boothClear" type="button">Rub out all of ours</button>
+      </div>
+      <p class="help" id="boothHelp"></p>
+    </section>
+
     <div class="columns">
       <section class="panel">
         <h2>Song book</h2>
@@ -119,6 +148,13 @@
             <button class="button small quiet" id="resetBtn" type="button">Forget everything taught</button>
           </div>
           <p class="help" id="learnHelp"></p>
+        </div>
+        <div>
+          <h3>Your own pad sounds</h3>
+          <p class="help">Drag a sound file (MP3 or WAV) from your computer onto any pad and the pad plays it from then on, in this browser.</p>
+          <div class="row">
+            <button class="button small quiet" id="padsBack" type="button">Put the pads back</button>
+          </div>
         </div>
         <div>
           <h3>No keyboard?</h3>

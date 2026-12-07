@@ -1,5 +1,6 @@
 // Sound: the audio graph, sample playback and effects.
 // Choir: which word each key sings, and which recording to use for it.
+// Your own voices come from booth.js; the Choir asks it first.
 
 import { SILLIES } from './sillies.js';
 
@@ -30,6 +31,8 @@ export class Sound {
     this.bendSemis = 0;
     this.sounding = new Map(); // choke id -> { src, amp }
     this.cache = new Map(); // url -> Promise<AudioBuffer|null>
+    this.padSounds = []; // the recording for each pad, once loaded
+    this.ownPads = []; // sound files you have dropped on pads
     this.started = new Promise((resolve) => { this.begin = resolve; });
   }
 
@@ -181,14 +184,54 @@ export class Sound {
     src.start(now);
   }
 
+  // Fetch the pad recordings. Until one arrives (or if it never does) its
+  // pad plays the made-up version from sillies.js instead.
+  loadPads(base = 'sounds/') {
+    return Promise.all(SILLIES.map((silly, i) => this.load(`${base}${silly.id}.wav`).then((buffer) => {
+      this.padSounds[i] = buffer;
+    })));
+  }
+
   silly(index, level = 1) {
     const silly = SILLIES[index];
     if (!silly || !this.ctx) return;
+    const buffer = this.ownPads[index] || this.padSounds[index];
+    if (buffer) return this.play(buffer, { level: 0.7 * level, choke: `pad:${index}` });
     const out = this.ctx.createGain();
     out.gain.value = 0.9 * level;
     out.connect(this.bus);
     const dur = silly.play(this.ctx, out, this.ctx.currentTime + 0.005);
     setTimeout(() => out.disconnect(), (dur + 0.5) * 1000);
+  }
+
+  // A plain note to sing along to. Returns a function that stops it. It
+  // skips the echo and the cave, so nothing is left ringing afterwards.
+  tone(note) {
+    const ctx = this.ctx;
+    if (!ctx) return () => {};
+    const now = ctx.currentTime;
+    const hz = 440 * 2 ** ((note - 69) / 12);
+    const amp = ctx.createGain();
+    amp.gain.setValueAtTime(0, now);
+    amp.gain.linearRampToValueAtTime(0.2, now + 0.03);
+    amp.connect(this.master);
+    const oscs = [[hz, 'triangle', 1], [hz * 2, 'sine', 0.3]].map(([f, type, gain]) => {
+      const osc = ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.value = f;
+      const g = ctx.createGain();
+      g.gain.value = gain;
+      osc.connect(g).connect(amp);
+      osc.start(now);
+      return osc;
+    });
+    return () => {
+      const t = ctx.currentTime;
+      amp.gain.cancelScheduledValues(t);
+      amp.gain.setTargetAtTime(0, t, 0.015);
+      oscs.forEach((osc) => osc.stop(t + 0.12));
+      setTimeout(() => amp.disconnect(), 300);
+    };
   }
 
   // ---- recording your own sound ------------------------------------------
@@ -260,6 +303,7 @@ export class Choir {
     this.order = null; // shuffle: note -> key
     this.mine = null; // a recorded AudioBuffer
     this.mineRoot = 54;
+    this.family = null; // your own voices, from the recording booth
   }
 
   voiceOf(note) {
@@ -322,6 +366,11 @@ export class Choir {
       return { word: 'my sound', emoji: '🎤' };
     }
     const key = this.wordAt(note);
+    const ours = this.family?.buffer(key.word, note);
+    if (ours) {
+      this.sound.play(ours, { level, choke });
+      return key;
+    }
     let { url, rate } = this.nearest(key, note);
     let buffer = await this.sound.load(url);
     if (!buffer) {

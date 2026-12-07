@@ -1,9 +1,11 @@
-// The page: keyboard, stage, pads, song book, tricks, and the wiring between
-// them and the MIDI keyboard.
+// The page: keyboard, stage, pads, recording booth, song book, tricks, and the
+// wiring between them and the MIDI keyboard.
 
 import { Sound, Choir, PARAMS, LOW, HIGH, fold } from './audio.js';
 import { Midi, targetLabel } from './midi.js';
 import { SILLIES } from './sillies.js';
+import { Shelf, Family, Booth, FILE_NAME } from './booth.js';
+import { level } from './dsp.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -18,6 +20,10 @@ const config = await fetch('words.json').then((r) => r.json());
 const sound = new Sound();
 const choir = new Choir(config, sound);
 choir.preload();
+sound.loadPads();
+const shelf = new Shelf();
+const family = new Family(sound, choir, shelf);
+choir.family = family;
 
 const BLACK = new Set([1, 3, 6, 8, 10]);
 const keyEls = new Map(); // note -> button
@@ -150,6 +156,7 @@ function labelKeys() {
     const sung = choir.mode === 'mine' ? { word: '🎤' } : choir.wordAt(note);
     node.querySelector('.label').textContent = sung.word;
     node.setAttribute('aria-label', sung.word);
+    node.classList.toggle('ours', choir.mode !== 'mine' && family.on && family.has(sung.word));
     const letter = TYPING[note - typingBase];
     node.querySelector('.typed').textContent = letter ? letter.toUpperCase() : '';
   }
@@ -165,6 +172,8 @@ async function noteOn(raw, velocity = 0.8, fromDemo = false) {
   const node = keyEls.get(note);
   node.classList.add('down');
   pressedAt.set(note, performance.now());
+  // In the recording booth a key plays its note for you to sing, not its word.
+  if (booth.isOpen) return booth.hold(choir.byNote.get(note));
   const sung = await choir.sing(note, velocity, fromDemo ? 'demo' : note);
 
   const voice = choir.voiceOf(note);
@@ -184,6 +193,7 @@ function noteOff(raw) {
   // Keep the key lit long enough to see, even for the quickest tap.
   const wait = Math.max(0, 110 - (performance.now() - (pressedAt.get(note) ?? 0)));
   setTimeout(() => keyEls.get(note).classList.remove('down'), wait);
+  if (booth.isOpen) booth.release(choir.byNote.get(note));
 }
 
 // ---- pads -------------------------------------------------------------------
@@ -205,9 +215,65 @@ function buildPads() {
     node.addEventListener('keydown', (e) => {
       if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) hitPad(i, 1);
     });
+    // Drop a sound file on a pad to make it yours.
+    node.addEventListener('dragover', (e) => { e.preventDefault(); node.classList.add('drop'); });
+    node.addEventListener('dragleave', () => node.classList.remove('drop'));
+    node.addEventListener('drop', (e) => {
+      e.preventDefault();
+      node.classList.remove('drop');
+      if (e.dataTransfer.files[0]) ownPad(i, e.dataTransfer.files[0]);
+    });
     grid.append(node);
     padEls.push(node);
   });
+  // A file dropped anywhere else should not replace the page.
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => e.preventDefault());
+  $('#padsBack').addEventListener('click', async () => {
+    for (const [key] of await shelf.all('pad:')) await shelf.remove(key);
+    sound.ownPads = [];
+    padEls.forEach((node) => { node.classList.remove('own'); node.removeAttribute('title'); });
+  });
+}
+
+function setOwnPad(i, { samples, rate, name }) {
+  const buffer = sound.ctx.createBuffer(1, samples.length, rate);
+  buffer.getChannelData(0).set(samples);
+  sound.ownPads[i] = buffer;
+  padEls[i].classList.add('own');
+  padEls[i].title = name;
+}
+
+// Put a sound file of your own on pad `i`, and remember it.
+async function ownPad(i, file) {
+  await sound.unlock();
+  let audio;
+  try {
+    audio = await sound.ctx.decodeAudioData(await file.arrayBuffer());
+  } catch {
+    return showBig('🤷', 'Not a sound file', 'pad');
+  }
+  // One channel, twelve seconds at most, about as loud as the other pads.
+  const length = Math.min(audio.length, audio.sampleRate * 12);
+  const mixed = new Float32Array(length);
+  for (let c = 0; c < audio.numberOfChannels; c++) {
+    const data = audio.getChannelData(c);
+    for (let n = 0; n < length; n++) mixed[n] += data[n] / audio.numberOfChannels;
+  }
+  const own = { samples: level(mixed, audio.sampleRate, 0.26), rate: audio.sampleRate, name: file.name };
+  setOwnPad(i, own);
+  await shelf.put(`pad:${SILLIES[i].id}`, own);
+  hitPad(i, 1);
+}
+
+async function restoreOwnPads() {
+  const saved = await shelf.all('pad:');
+  if (!saved.length) return;
+  await sound.started;
+  for (const [key, own] of saved) {
+    const i = padIndex(key.slice(4));
+    if (i >= 0 && own?.samples?.length) setOwnPad(i, own);
+  }
 }
 
 function hitPad(i, velocity = 1) {
@@ -280,6 +346,7 @@ const guide = {
   start(state) {
     this.stop();
     game.stop();
+    booth.close();
     sound.unlock();
     this.state = state;
     this.pos = 0;
@@ -348,6 +415,7 @@ const game = {
 
   start() {
     guide.stop();
+    booth.close();
     if (choir.mode === 'one' || choir.mode === 'mine') setMode('parts');
     this.on = true;
     this.score = 0;
@@ -411,6 +479,9 @@ async function setMode(mode) {
   for (const button of document.querySelectorAll('.mode')) button.classList.toggle('active', button.dataset.mode === mode);
   $('#modeHelp').textContent = MODE_HELP[mode];
   labelKeys();
+  // Have our own voices ready on the keys this mode puts them on.
+  if (mode === 'one') family.warm([choir.oneWord], config.keys.map((k) => k.note));
+  else if (mode === 'shuffle') for (const [note, key] of choir.order) family.warm([key.word], [note]);
   await loading;
 }
 
@@ -485,6 +556,130 @@ function buildTricks() {
 function setParam(name, value) {
   sound.set(name, value);
   if (sliderEls[name]) sliderEls[name].value = sound.values[name];
+}
+
+// ---- recording booth ----------------------------------------------------------
+
+const BOOTH_SAYS = {
+  saved: (word) => `✅ ${word.toUpperCase()} is on its key. Same key to do it again, or hold another.`,
+  silent: () => "Didn't hear anything. Hold the key and have another go.",
+  failed: () => "That one didn't work. Hold the key and have another go.",
+};
+
+const booth = new Booth(sound, family, ({ state, key, result }) => {
+  const panel = $('#booth');
+  const open = state !== 'closed';
+  document.body.classList.toggle('booth-open', open);
+  panel.classList.toggle('listening', state === 'listening' || state === 'singing');
+  $('#boothLive').hidden = !open;
+  $('#boothBtn').classList.toggle('active', open);
+  $('#boothBtn').textContent = open ? '⏹ Close the booth' : '🎙️ Open the booth';
+  $('#boothRub').hidden = !(key && family.has(key.word) && !family.takes.get(key.word).bundled);
+  if (key) $('#boothRub').textContent = `Rub out ${key.word}`;
+
+  const word = key?.word ?? '';
+  let says = 'Hold any key.';
+  if (state === 'note') says = `🎵 ${word.toUpperCase()}: this is its note. Let go and sing!`;
+  else if (state === 'listening') says = `🔴 Sing “${word}” now!`;
+  else if (state === 'singing') says = '🔴 Got you…';
+  else if (state === 'saving') says = '…';
+  else if (result) says = BOOTH_SAYS[result](word);
+  $('#boothStatus').textContent = says;
+
+  if (state === 'note') showBig(key.emoji, `Sing: ${word}`, choir.voiceOf(key.note).id);
+  if (result === 'saved') {
+    showBig(key.emoji, word, choir.voiceOf(key.note).id);
+    refreshBooth();
+  }
+  if (open) meter();
+});
+
+let metering = false;
+
+// Keep the microphone level bar moving while the booth is open.
+function meter() {
+  if (metering) return;
+  metering = true;
+  const draw = () => {
+    $('#boothMeter').style.width = `${Math.round(Math.sqrt(booth.level) * 100)}%`;
+    if (booth.isOpen) requestAnimationFrame(draw);
+    else metering = false;
+  };
+  draw();
+}
+
+function refreshBooth() {
+  const mine = [...family.takes.values()].filter((take) => !take.bundled).length;
+  $('#boothCount').textContent = family.count
+    ? `${family.count} of ${config.keys.length} words are in our voices`
+    : 'No words recorded yet';
+  $('#oursOn').disabled = !family.count;
+  $('#boothSave').disabled = !family.count;
+  $('#boothClear').disabled = !mine;
+  labelKeys();
+}
+
+async function toggleBooth() {
+  if (booth.isOpen) return booth.close();
+  guide.stop();
+  game.stop();
+  if (choir.mode !== 'parts') await setMode('parts');
+  $('#boothHelp').textContent = '';
+  try {
+    await booth.open();
+  } catch (err) {
+    $('#boothHelp').textContent = window.top !== window
+      ? 'The microphone is blocked inside this preview. Open the page at its own address to record.'
+      : `No microphone (${err.name}). Allow it in the browser's site settings and try again.`;
+  }
+}
+
+function buildBooth() {
+  $('#boothBtn').addEventListener('click', toggleBooth);
+  $('#oursOn').addEventListener('change', (e) => {
+    family.on = e.target.checked;
+    labelKeys();
+  });
+  $('#boothRub').addEventListener('click', async () => {
+    const key = booth.key;
+    if (!key) return;
+    await family.remove(key.word);
+    $('#boothRub').hidden = true;
+    $('#boothStatus').textContent = `${key.word.toUpperCase()} is rubbed out. Hold any key.`;
+    refreshBooth();
+  });
+  $('#boothClear').addEventListener('click', async () => {
+    if (!window.confirm('Rub out every word recorded in this browser?')) return;
+    await family.clear();
+    refreshBooth();
+  });
+  $('#boothSave').addEventListener('click', () => {
+    const link = el('a');
+    link.href = URL.createObjectURL(new Blob([family.write()], { type: 'application/json' }));
+    link.download = FILE_NAME;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    $('#boothHelp').textContent = `Saved as ${FILE_NAME}. Load it on another computer with “Load a voices file”.`;
+  });
+  $('#boothLoad').addEventListener('click', () => $('#boothFile').click());
+  $('#boothFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const count = family.read(JSON.parse(await file.text()));
+      $('#boothHelp').textContent = `Loaded ${count} ${count === 1 ? 'word' : 'words'} from ${file.name}.`;
+    } catch {
+      $('#boothHelp').textContent = `${file.name} is not a voices file.`;
+    }
+    family.warm([...family.takes.keys()]);
+    refreshBooth();
+  });
+  refreshBooth();
+  family.restore().then(() => {
+    family.warm([...family.takes.keys()]);
+    refreshBooth();
+  });
 }
 
 // ---- MIDI -------------------------------------------------------------------
@@ -597,6 +792,8 @@ buildSingers();
 buildKeyboard();
 buildPads();
 buildTricks();
+buildBooth();
+restoreOwnPads();
 buildSetup();
 buildTyping();
 guide.build();
@@ -611,4 +808,4 @@ $('#startBtn').addEventListener('click', async () => {
 });
 
 // For poking around in the console.
-window.hskk = { sound, choir, midi, guide, game, noteOn, noteOff, hitPad };
+window.hskk = { sound, choir, family, booth, shelf, midi, guide, game, noteOn, noteOff, hitPad };

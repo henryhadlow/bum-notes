@@ -292,7 +292,10 @@ def main():
             continue
         notes = [key['note']] if args.home else sorted({key['note'], *config['anchors']})
         for note in notes:
-            voice_cfg = voice_for(note, config)
+            # A key can name another voice for its own note, for a word its
+            # octave's voice cannot say clearly ("voice" in words.json).
+            own = key.get('voice') if note == key['note'] else None
+            voice_cfg = config['voices'][own] if own else voice_for(note, config)
             if args.judge:
                 y, fs, heard, take = best_take(word, note, voice_cfg)
                 ok = closeness(heard, word) == 1.0

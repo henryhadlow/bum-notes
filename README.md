@@ -61,11 +61,11 @@ colour of their key.
 
 | | C | C♯ | D | D♯ | E | F | F♯ | G | G♯ | A | A♯ | B |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Bottom** (C2) | armpit | bones | cheek | ribs | **bum** | thumb | legs | **willy** | arms | elbow | hair | belly button |
-| **Middle** (C3) | tummy | heel | feet | ankle | **toes** | hand | **knees** | **head** | neck | **shoulders** | eyebrow | finger |
-| **Top** (C4) | **eyes** | wrist | tongue | lips | **ears** | nostril | chin | **mouth** | nails | pinky | brain | teeth |
+| **Bottom** (C2) | finger | bones | cheek | ribs | **bum** | thumb | legs | **willy** | arms | elbow | hair | belly button |
+| **Middle** (C3) | tummy | heel | feet | ankle | **toes** | hand | **knees** | **head** | neck | **shoulders** | eyebrow | armpit |
+| **Top** (C4) | **eyes** | wrist | tongue | lips | **ears** | nostril | chin | **nose** | nails | **mouth** | brain | teeth |
 
-The top key, C5, is **nose**.
+The top key, C5, is **forehead**.
 
 ### Why they are where they are
 
@@ -77,11 +77,11 @@ only sing one word, so the F between knees and toes sings **hand**, which is
 near enough to "and". That makes *knees, hand, toes* three keys in a row,
 walking down.
 
-*Eyes and ears and mouth and nose* climbs a C major chord in the top octave: C,
-E, G and the top C.
+*Eyes and ears and mouth and nose* is in the top octave: eyes on C, ears on E,
+up to mouth on A and back down to nose on G.
 
 The bottom octave is laid out for Jingle Bells in C, which is almost all E:
-*bum bum bum, bum bum bum, bum willy armpit cheek bum*.
+*bum bum bum, bum bum bum, bum willy finger cheek bum*.
 
 ## Song book
 
@@ -94,10 +94,10 @@ picked. Press it again to stop. You can play along while it goes.
 
 | Song | Keys | What comes out |
 |---|---|---|
-| Jingle Bums | the five lowest white keys | Bum bum bum, bum bum bum, bum willy armpit cheek bum… |
+| Jingle Bums | the five lowest white keys | Bum bum bum, bum bum bum, bum willy finger cheek bum… |
 | We Wish You a Merry Christmas | seven white keys, from G | Willy, tummy tummy feet tummy belly button, elbow elbow elbow… |
-| Twinkle Twinkle Little Bum | the six lowest white keys | Armpit armpit willy willy elbow elbow willy… |
-| Hot Cross Bums | the three lowest white keys | Bum cheek armpit, bum cheek armpit… |
+| Twinkle Twinkle Little Bum | the six lowest white keys | Finger finger willy willy elbow elbow willy… |
+| Hot Cross Bums | the three lowest white keys | Bum cheek finger, bum cheek finger… |
 | Ode to Bum | the five lowest white keys | Bum bum thumb willy, willy thumb bum cheek… |
 | Frère Jacques | from the middle C up | Tummy feet toes tummy, tummy feet toes tummy, toes hand head… |
 | Happy Birthday | from G in the bottom octave | Willy willy elbow willy tummy belly button… |

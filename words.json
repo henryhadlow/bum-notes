@@ -6,7 +6,7 @@
     "high": { "from": 60, "to": 72, "models": ["en_GB-cori-high", "en_GB-alba-medium", "en_GB-jenny_dioco-medium"] }
   },
   "keys": [
-    { "note": 36, "word": "armpit", "emoji": "🙋" },
+    { "note": 36, "word": "finger", "emoji": "☝️" },
     { "note": 37, "word": "bones", "emoji": "🦴" },
     { "note": 38, "word": "cheek", "emoji": "😊" },
     { "note": 39, "word": "ribs", "emoji": "🍖" },
@@ -30,7 +30,7 @@
     { "note": 56, "word": "neck", "emoji": "🦒" },
     { "note": 57, "word": "shoulders", "emoji": "🤷" },
     { "note": 58, "word": "eyebrow", "emoji": "🤨" },
-    { "note": 59, "word": "finger", "emoji": "☝️" },
+    { "note": 59, "word": "armpit", "emoji": "🙋", "voice": "high" },
 
     { "note": 60, "word": "eyes", "emoji": "👀" },
     { "note": 61, "word": "wrist", "emoji": "⌚" },
@@ -39,12 +39,12 @@
     { "note": 64, "word": "ears", "emoji": "👂" },
     { "note": 65, "word": "nostril", "emoji": "🐽" },
     { "note": 66, "word": "chin", "emoji": "🧔" },
-    { "note": 67, "word": "mouth", "emoji": "👄" },
+    { "note": 67, "word": "nose", "emoji": "👃" },
     { "note": 68, "word": "nails", "emoji": "💅" },
-    { "note": 69, "word": "pinky", "emoji": "🤙" },
+    { "note": 69, "word": "mouth", "emoji": "👄" },
     { "note": 70, "word": "brain", "emoji": "🧠" },
     { "note": 71, "word": "teeth", "emoji": "😁" },
-    { "note": 72, "word": "nose", "emoji": "👃" }
+    { "note": 72, "word": "forehead", "emoji": "🤦" }
   ],
   "songs": [
     {
@@ -55,13 +55,13 @@
       "note": "Jingle Bells on the five lowest white keys. It is nearly all one key.",
       "lines": [
         [["bum", 1], ["bum", 1], ["bum", 2], ["bum", 1], ["bum", 1], ["bum", 2]],
-        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["cheek", 0.5], ["bum", 4]],
+        [["bum", 1], ["willy", 1], ["finger", 1.5], ["cheek", 0.5], ["bum", 4]],
         [["thumb", 1], ["thumb", 1], ["thumb", 1.5], ["thumb", 0.5], ["thumb", 1], ["bum", 1], ["bum", 1], ["bum", 0.5], ["bum", 0.5]],
         [["bum", 1], ["cheek", 1], ["cheek", 1], ["bum", 1], ["cheek", 2], ["willy", 2]],
         [["bum", 1], ["bum", 1], ["bum", 2], ["bum", 1], ["bum", 1], ["bum", 2]],
-        [["bum", 1], ["willy", 1], ["armpit", 1.5], ["cheek", 0.5], ["bum", 4]],
+        [["bum", 1], ["willy", 1], ["finger", 1.5], ["cheek", 0.5], ["bum", 4]],
         [["thumb", 1], ["thumb", 1], ["thumb", 1.5], ["thumb", 0.5], ["thumb", 1], ["bum", 1], ["bum", 1], ["bum", 0.5], ["bum", 0.5]],
-        [["willy", 1], ["willy", 1], ["thumb", 1], ["cheek", 1], ["armpit", 4]]
+        [["willy", 1], ["willy", 1], ["thumb", 1], ["cheek", 1], ["finger", 4]]
       ]
     },
     {
@@ -84,12 +84,12 @@
       "bpm": 112,
       "note": "Twinkle Twinkle on the six lowest white keys.",
       "lines": [
-        [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
-        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["armpit", 2]],
+        [["finger", 1], ["finger", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
+        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["finger", 2]],
         [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 2]],
         [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 2]],
-        [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
-        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["armpit", 2]]
+        [["finger", 1], ["finger", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
+        [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["finger", 2]]
       ]
     },
     {
@@ -97,12 +97,12 @@
       "title": "Hot Cross Bums",
       "emoji": "🥯",
       "bpm": 104,
-      "note": "The easiest one. Three keys: BUM, CHEEK, ARMPIT.",
+      "note": "The easiest one. Three keys: BUM, CHEEK, FINGER.",
       "lines": [
-        [["bum", 1], ["cheek", 1], ["armpit", 2]],
-        [["bum", 1], ["cheek", 1], ["armpit", 2]],
-        [["armpit", 0.5], ["armpit", 0.5], ["armpit", 0.5], ["armpit", 0.5], ["cheek", 0.5], ["cheek", 0.5], ["cheek", 0.5], ["cheek", 0.5]],
-        [["bum", 1], ["cheek", 1], ["armpit", 2]]
+        [["bum", 1], ["cheek", 1], ["finger", 2]],
+        [["bum", 1], ["cheek", 1], ["finger", 2]],
+        [["finger", 0.5], ["finger", 0.5], ["finger", 0.5], ["finger", 0.5], ["cheek", 0.5], ["cheek", 0.5], ["cheek", 0.5], ["cheek", 0.5]],
+        [["bum", 1], ["cheek", 1], ["finger", 2]]
       ]
     },
     {
@@ -113,9 +113,9 @@
       "note": "Beethoven's Ode to Joy, on the same five keys as Jingle Bums.",
       "lines": [
         [["bum", 1], ["bum", 1], ["thumb", 1], ["willy", 1], ["willy", 1], ["thumb", 1], ["bum", 1], ["cheek", 1]],
-        [["armpit", 1], ["armpit", 1], ["cheek", 1], ["bum", 1], ["bum", 1.5], ["cheek", 0.5], ["cheek", 2]],
+        [["finger", 1], ["finger", 1], ["cheek", 1], ["bum", 1], ["bum", 1.5], ["cheek", 0.5], ["cheek", 2]],
         [["bum", 1], ["bum", 1], ["thumb", 1], ["willy", 1], ["willy", 1], ["thumb", 1], ["bum", 1], ["cheek", 1]],
-        [["armpit", 1], ["armpit", 1], ["cheek", 1], ["bum", 1], ["cheek", 1.5], ["armpit", 0.5], ["armpit", 2]]
+        [["finger", 1], ["finger", 1], ["cheek", 1], ["bum", 1], ["cheek", 1.5], ["finger", 0.5], ["finger", 2]]
       ]
     },
     {

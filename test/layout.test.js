@@ -21,10 +21,11 @@ test('every key has a robot voice', () => {
 test('the song words sit on the notes of the tune', () => {
   // Head, Shoulders, Knees and Toes in C: G, A, F sharp, E. "Hand" is the F between.
   assert.deepEqual(['head', 'shoulders', 'knees', 'hand', 'toes'].map(noteOf), [55, 57, 54, 53, 52]);
-  // Eyes, ears, mouth and nose climb a C major chord to the top key.
-  assert.deepEqual(['eyes', 'ears', 'mouth', 'nose'].map(noteOf), [60, 64, 67, 72]);
+  // Eyes, ears, mouth and nose go C, E, up to A and back to G in the top octave.
+  assert.deepEqual(['eyes', 'ears', 'mouth', 'nose'].map(noteOf), [60, 64, 69, 67]);
   // Jingle Bells in C on the bottom octave: E is bum, G is willy.
-  assert.deepEqual(['armpit', 'cheek', 'bum', 'thumb', 'willy'].map(noteOf), [36, 38, 40, 41, 43]);
+  assert.deepEqual(['finger', 'cheek', 'bum', 'thumb', 'willy'].map(noteOf), [36, 38, 40, 41, 43]);
+  assert.equal(noteOf('forehead'), 72);
 });
 
 test('songs only use words that are on the keyboard', () => {

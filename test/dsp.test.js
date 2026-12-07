@@ -33,7 +33,7 @@ test('hears no note in silence or hiss', () => {
 });
 
 test('finds the note of sung words, low and high', () => {
-  for (const [name, note] of [['armpit-36', 36], ['bum-40', 40], ['willy-43', 43], ['head-55', 55], ['pinky-69', 69], ['nose-72', 72]]) {
+  for (const [name, note] of [['finger-36', 36], ['bum-40', 40], ['willy-43', 43], ['head-55', 55], ['mouth-69', 69], ['forehead-72', 72]]) {
     const { samples, rate } = voice(name);
     near(detectPitch(samples, rate), note, 0.25, name);
   }
@@ -50,7 +50,7 @@ test('sings a word on another key: in tune and the same length', () => {
 });
 
 test('a child on the bottom key, a grown-up on the top one', () => {
-  const high = voice('nose-72');
+  const high = voice('forehead-72');
   near(detectPitch(carry(high.samples, high.rate, analyse(high.samples, high.rate), 48), high.rate), 48, 0.3, 'two octaves down');
   const low = voice('bum-40');
   near(detectPitch(carry(low.samples, low.rate, analyse(low.samples, low.rate), 64), low.rate), 64, 0.3, 'two octaves up');

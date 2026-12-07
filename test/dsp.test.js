@@ -33,7 +33,7 @@ test('hears no note in silence or hiss', () => {
 });
 
 test('finds the note of sung words, low and high', () => {
-  for (const [name, note] of [['armpit-36', 36], ['bum-40', 40], ['willy-43', 43], ['head-55', 55], ['wobbly-tooth-66', 66], ['nose-72', 72]]) {
+  for (const [name, note] of [['armpit-36', 36], ['bum-40', 40], ['willy-43', 43], ['head-55', 55], ['pinky-69', 69], ['nose-72', 72]]) {
     const { samples, rate } = voice(name);
     near(detectPitch(samples, rate), note, 0.25, name);
   }

@@ -40,9 +40,9 @@ the bottom octave, the Dad the middle, the Mum the top.
 
 | | C | C♯ | D | D♯ | E | F | F♯ | G | G♯ | A | A♯ | B |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Giant** (C2) | armpit | guts | cheek | spleen | **bum** | thumb | tonsils | **willy** | skeleton | elbow | funny bone | belly button |
-| **Dad** (C3) | tummy | kneecap | feet | ankle | **toes** | hand | **knees** | **head** | knuckle | **shoulders** | eyebrow | finger |
-| **Mum** (C4) | **eyes** | eyeball | tongue | earlobe | **ears** | nostril | wobbly tooth | **mouth** | moustache | pinky | brain | teeth |
+| **Giant** (C2) | armpit | bones | cheek | ribs | **bum** | thumb | legs | **willy** | arms | elbow | wrist | belly button |
+| **Dad** (C3) | tummy | heel | feet | ankle | **toes** | hand | **knees** | **head** | neck | **shoulders** | eyebrow | finger |
+| **Mum** (C4) | **eyes** | hair | tongue | lips | **ears** | nostril | chin | **mouth** | nails | pinky | brain | teeth |
 
 The top key, C5, is **nose**.
 
@@ -204,7 +204,7 @@ pip install -r tools/requirements.txt
 ```
 
 ```bash
-python tools/make_voices.py --only "wobbly tooth" bum
+python tools/make_voices.py --only "belly button" bum
 ```
 
 ```bash

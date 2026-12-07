@@ -39,6 +39,8 @@ def src(sound, user, user_id, title, gain=1.0, tempo=1.0):
 
 # pad id -> the recordings it is made of, in order, and how to cut them.
 #   keep:   longest it may run, in seconds (faded out at the end)
+#   head:   how loud (as a share of its loudest) it must get before it counts
+#           as started; raise it to cut a quiet lead-in so the pad answers at once
 #   repeat: play it this many times
 #   gain (on a recording): how loud it is next to the others it is joined to
 #   tempo (on a recording): 1.5 plays it half as fast again, at the same pitch
@@ -48,7 +50,7 @@ SOUNDS = {
     'airhorn': {'parts': [src(414208, 'jacksonacademyashmore', 6938106, 'Airhorn')]},
     'bell': {'parts': [src(188032, 'AntumDeluge', 3403708, 'Rotating Bicycle Bell')]},
     'honk': {'parts': [src(251611, 'inplay', 2459595, 'Clown_Horn.mp3')]},
-    'whoopee': {'parts': [src(94989, 'deleted_user_1391979', 1391979, 'Bad Chili Fart.wav')]},
+    'whoopee': {'parts': [src(94989, 'deleted_user_1391979', 1391979, 'Bad Chili Fart.wav')], 'head': 0.2},
     'boing': {'parts': [src(161122, 'reelworldstudio', 2750714, 'Cartoon Boing.wav')]},
     'whistle': {'parts': [src(497092, 'v0idation', 942821, 'FX swanee whistle up.wav')]},
     'trombone': {'parts': [src(175409, 'kirbydx', 1326576, 'wah wah sad trombone.wav', tempo=1.5)]},
@@ -140,7 +142,7 @@ def level(x, peak=0.9, loud=0.26, quiet=0.17, squash=2.5):
 
 def make(name):
     recipe = SOUNDS[name]
-    pieces = [fade(trim(fetch(part)), end=0.02) for part in recipe['parts']]
+    pieces = [fade(trim(fetch(part), head=recipe.get('head', 0.03)), end=0.02) for part in recipe['parts']]
     pieces = [p / np.abs(p).max() * part.get('gain', 1.0) for p, part in zip(pieces, recipe['parts'])]
     pieces = pieces * recipe.get('repeat', 1)
     x = join(pieces, recipe.get('gap', 0.0)) if len(pieces) > 1 else pieces[0]

@@ -1,5 +1,5 @@
-// The page: keyboard, stage, pads, recording booth, song book, tricks, and the
-// wiring between them and the MIDI keyboard.
+// Bum Notes. The page: keyboard, stage, pads, recording booth, song book,
+// tricks, and the wiring between them and the MIDI keyboard.
 
 import { Sound, Choir, PARAMS, LOW, HIGH, fold } from './audio.js';
 import { Midi, targetLabel } from './midi.js';
@@ -27,7 +27,11 @@ choir.family = family;
 
 const BLACK = new Set([1, 3, 6, 8, 10]);
 const keyEls = new Map(); // note -> button
-const singerEls = new Map(); // voice id -> element
+
+// Every C is one colour, every D another, and so on up the rainbow. The black
+// keys are all "sharp".
+const TONES = { 0: 'c', 2: 'd', 4: 'e', 5: 'f', 7: 'g', 9: 'a', 11: 'b' };
+const toneOf = (note) => TONES[note % 12] ?? 'sharp';
 
 // ---- stage ----------------------------------------------------------------
 
@@ -41,11 +45,11 @@ function restart(node, className) {
   node.classList.add(className);
 }
 
-function showBig(emoji, word, zone) {
+function showBig(emoji, word, tone) {
   $('#bigEmoji').textContent = emoji;
   $('#bigWord').textContent = word;
   big.classList.remove('idle');
-  stage.dataset.zone = zone;
+  stage.dataset.tone = tone;
   restart(big, 'pop');
 }
 
@@ -78,18 +82,6 @@ function banner(text) {
   node.textContent = text || '';
 }
 
-function buildSingers() {
-  const row = $('#singers');
-  for (const voice of choir.voices) {
-    const whites = config.keys.filter((k) => k.note >= voice.from && k.note <= voice.to && !BLACK.has(k.note % 12)).length;
-    const node = el('div', 'singer');
-    node.style.flex = `${whites} 1 0`;
-    node.append(el('span', 'face', voice.face), el('span', '', voice.label));
-    row.append(node);
-    singerEls.set(voice.id, node);
-  }
-}
-
 // ---- keyboard ---------------------------------------------------------------
 
 const TYPING = ['a', 'w', 's', 'e', 'd', 'f', 't', 'g', 'y', 'h', 'u', 'j', 'k', 'o', 'l', 'p', ';', "'"];
@@ -100,9 +92,10 @@ function buildKeyboard() {
   let whites = 0;
   for (const key of config.keys) {
     const black = BLACK.has(key.note % 12);
-    const node = el('button', `key ${black ? 'black' : 'white'} zone-${choir.voiceOf(key.note).id}`);
+    const node = el('button', `key ${black ? 'black' : 'white'}`);
     node.type = 'button';
     node.dataset.note = key.note;
+    node.dataset.tone = toneOf(key.note);
     node.append(el('span', 'label'), el('span', 'typed'));
     if (black) node.style.left = `calc(${whites} * var(--white) - var(--black) / 2)`;
     else whites++;
@@ -176,9 +169,7 @@ async function noteOn(raw, velocity = 0.8, fromDemo = false) {
   if (booth.isOpen) return booth.hold(choir.byNote.get(note));
   const sung = await choir.sing(note, velocity, fromDemo ? 'demo' : note);
 
-  const voice = choir.voiceOf(note);
-  showBig(sung.emoji, sung.word, voice.id);
-  restart(singerEls.get(voice.id), 'sing');
+  showBig(sung.emoji, sung.word, toneOf(note));
   const box = node.getBoundingClientRect();
   floatUp(`${sung.emoji} ${sung.word}`, box.left + box.width / 2 - stage.getBoundingClientRect().left);
 
@@ -295,6 +286,7 @@ const guide = {
   steps: [],
   pos: 0,
   state: 'idle', // idle | demo | turn
+  medley: false, // the Demo button: song after song until it is pressed again
   timer: null,
 
   build() {
@@ -306,6 +298,7 @@ const guide = {
       tab.addEventListener('click', () => this.choose(song));
       tabs.append(tab);
     }
+    $('#demoBtn').addEventListener('click', () => (this.medley ? this.stop() : this.start('demo', true)));
     $('#showBtn').addEventListener('click', () => this.start('demo'));
     $('#turnBtn').addEventListener('click', () => this.start('turn'));
     $('#stopBtn').addEventListener('click', () => this.stop());
@@ -324,7 +317,8 @@ const guide = {
       const row = el('div', 'line');
       for (const [word, beats] of line) {
         const key = choir.byWord.get(word);
-        const chip = el('span', `chip zone-${choir.voiceOf(key.note).id}${beats >= 2 ? ' long' : ''}`, word);
+        const chip = el('span', `chip${beats >= 2 ? ' long' : ''}`, word);
+        chip.dataset.tone = toneOf(key.note);
         row.append(chip);
         this.steps.push({ word, beats, note: key.note, chip });
       }
@@ -343,17 +337,20 @@ const guide = {
     if (step && this.state !== 'idle') step.chip.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   },
 
-  start(state) {
+  start(state, medley = false) {
     this.stop();
     game.stop();
     booth.close();
     sound.unlock();
     this.state = state;
+    this.medley = medley;
     this.pos = 0;
     $('#stopBtn').hidden = false;
-    $('#showBtn').classList.toggle('active', state === 'demo');
+    $('#demoBtn').classList.toggle('on', medley);
+    $('#demoBtn').setAttribute('aria-pressed', medley);
+    $('#showBtn').classList.toggle('active', state === 'demo' && !medley);
     $('#turnBtn').classList.toggle('active', state === 'turn');
-    banner(state === 'turn' ? 'Your turn! Press the yellow key' : `${this.song.emoji} ${this.song.title}`);
+    banner(state === 'turn' ? 'Your turn! Press the flashing key' : `${this.song.emoji} ${this.song.title}`);
     this.mark();
     if (state === 'demo') this.demo(performance.now() + 250);
   },
@@ -383,6 +380,15 @@ const guide = {
 
   finish(cheer = false) {
     const wasTurn = this.state === 'turn';
+    if (this.medley) {
+      // Let the last word ring, then on to the next song in the book.
+      const next = config.songs[(config.songs.indexOf(this.song) + 1) % config.songs.length];
+      this.timer = setTimeout(() => {
+        this.choose(next);
+        this.start('demo', true);
+      }, 1100);
+      return;
+    }
     this.stop();
     if (cheer || wasTurn) {
       banner('You did it! 🎉');
@@ -395,8 +401,11 @@ const guide = {
   stop() {
     clearTimeout(this.timer);
     this.state = 'idle';
+    this.medley = false;
     this.pos = 0;
     $('#stopBtn').hidden = true;
+    $('#demoBtn').classList.remove('on');
+    $('#demoBtn').setAttribute('aria-pressed', false);
     $('#showBtn').classList.remove('active');
     $('#turnBtn').classList.remove('active');
     if (!game.on) banner('');
@@ -586,9 +595,9 @@ const booth = new Booth(sound, family, ({ state, key, result }) => {
   else if (result) says = BOOTH_SAYS[result](word);
   $('#boothStatus').textContent = says;
 
-  if (state === 'note') showBig(key.emoji, `Sing: ${word}`, choir.voiceOf(key.note).id);
+  if (state === 'note') showBig(key.emoji, `Sing: ${word}`, toneOf(key.note));
   if (result === 'saved') {
-    showBig(key.emoji, word, choir.voiceOf(key.note).id);
+    showBig(key.emoji, word, toneOf(key.note));
     refreshBooth();
   }
   if (open) meter();
@@ -700,12 +709,22 @@ const midi = new Midi({
   },
 });
 
-function showMidi(message) {
+let midiTrouble = null; // why there is no keyboard, if the browser told us
+
+// The corner of the page shows a small light and, once one is plugged in, the
+// keyboard's name. Anything longer waits until the light is clicked.
+function showMidi() {
   const names = midi.inputs();
   $('#midiDot').classList.toggle('on', names.length > 0);
-  $('#midiText').textContent = message
-    || (names.length ? names.join(', ') : midi.access ? 'No keyboard plugged in' : 'No keyboard yet');
-  $('#midiBtn').hidden = !!midi.access;
+  $('#midiBtn').classList.toggle('on', names.length > 0);
+  $('#midiText').textContent = names.length ? names.join(', ') : 'MIDI';
+  $('#midiSay').textContent = names.length
+    ? `Playing from ${names.join(' and ')}. If the wrong words come out, see “Setting up” at the bottom of the page.`
+    : midiTrouble
+      || (midi.access
+        ? 'No keyboard plugged in. Plug one in and it turns up here by itself.'
+        : 'Not connected to a keyboard yet.');
+  $('#midiConnect').hidden = !midi.supported || !!midi.access;
   $('#shiftValue').textContent = (midi.shift > 0 ? '+' : '') + midi.shift;
   $('#lowestBtn').classList.toggle('active', midi.findingLowest);
   $('#lowestBtn').textContent = midi.findingLowest ? 'Now press your lowest key' : 'Find my lowest key';
@@ -729,12 +748,29 @@ function showMidi(message) {
 let lastTaught = null;
 
 async function connectMidi() {
-  const error = await midi.connect();
-  showMidi(error);
+  midiTrouble = await midi.connect();
+  showMidi();
+}
+
+function buildMidi() {
+  const pill = $('#midiBtn');
+  const pop = $('#midiPop');
+  const open = (yes) => {
+    pop.hidden = !yes;
+    pill.setAttribute('aria-expanded', yes);
+  };
+  pill.addEventListener('click', () => open(pop.hidden));
+  $('#midiConnect').addEventListener('click', connectMidi);
+  document.addEventListener('pointerdown', (e) => {
+    if (!pop.hidden && !e.target.closest('.midi')) open(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') open(false);
+  });
 }
 
 function buildSetup() {
-  $('#midiBtn').addEventListener('click', connectMidi);
+  buildMidi();
   $('#lowestBtn').addEventListener('click', () => midi.findLowest(!midi.findingLowest));
   $('#shiftDown').addEventListener('click', () => midi.setShift(midi.shift - 1));
   $('#shiftUp').addEventListener('click', () => midi.setShift(midi.shift + 1));
@@ -788,7 +824,6 @@ function buildTyping() {
 
 // ---- go ---------------------------------------------------------------------
 
-buildSingers();
 buildKeyboard();
 buildPads();
 buildTricks();
@@ -803,8 +838,7 @@ showMidi();
 $('#startBtn').addEventListener('click', async () => {
   $('#start').hidden = true;
   await sound.unlock();
-  if (midi.supported) connectMidi();
-  else showMidi('This browser has no MIDI. Click the keys or type instead.');
+  connectMidi(); // if it cannot, the light in the corner says why when clicked
 });
 
 // For poking around in the console.

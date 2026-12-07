@@ -1,9 +1,9 @@
 {
   "anchors": [40, 49, 58, 67],
   "voices": {
-    "giant": { "label": "The Giant", "face": "🧌", "from": 36, "to": 47, "models": ["en_GB-alan-medium"] },
-    "dad": { "label": "The Dad", "face": "👨", "from": 48, "to": 59, "models": ["en_GB-alan-medium"], "formant": 1.12 },
-    "mum": { "label": "The Mum", "face": "👩", "from": 60, "to": 72, "models": ["en_GB-cori-high", "en_GB-alba-medium", "en_GB-jenny_dioco-medium"] }
+    "low": { "from": 36, "to": 47, "models": ["en_GB-alan-medium"] },
+    "middle": { "from": 48, "to": 59, "models": ["en_GB-alan-medium"], "formant": 1.12 },
+    "high": { "from": 60, "to": 72, "models": ["en_GB-cori-high", "en_GB-alba-medium", "en_GB-jenny_dioco-medium"] }
   },
   "keys": [
     { "note": 36, "word": "armpit", "emoji": "🙋" },
@@ -16,7 +16,7 @@
     { "note": 43, "word": "willy", "emoji": "🙈" },
     { "note": 44, "word": "arms", "emoji": "🦾" },
     { "note": 45, "word": "elbow", "emoji": "💪" },
-    { "note": 46, "word": "wrist", "emoji": "⌚" },
+    { "note": 46, "word": "hair", "emoji": "💇" },
     { "note": 47, "word": "belly button", "emoji": "🔘" },
 
     { "note": 48, "word": "tummy", "emoji": "😋" },
@@ -33,7 +33,7 @@
     { "note": 59, "word": "finger", "emoji": "☝️" },
 
     { "note": 60, "word": "eyes", "emoji": "👀" },
-    { "note": 61, "word": "hair", "emoji": "💇" },
+    { "note": 61, "word": "wrist", "emoji": "⌚" },
     { "note": 62, "word": "tongue", "emoji": "👅" },
     { "note": 63, "word": "lips", "emoji": "💋" },
     { "note": 64, "word": "ears", "emoji": "👂" },
@@ -65,6 +65,19 @@
       ]
     },
     {
+      "id": "wish",
+      "title": "We Wish You a Merry Christmas",
+      "emoji": "🎄",
+      "bpm": 116,
+      "note": "Starts on WILLY and keeps coming back to it. Seven white keys, from WILLY up to HAND.",
+      "lines": [
+        [["willy", 1], ["tummy", 1], ["tummy", 0.5], ["feet", 0.5], ["tummy", 0.5], ["belly button", 0.5], ["elbow", 1], ["elbow", 1]],
+        [["elbow", 1], ["feet", 1], ["feet", 0.5], ["toes", 0.5], ["feet", 0.5], ["tummy", 0.5], ["belly button", 1], ["willy", 1]],
+        [["willy", 1], ["toes", 1], ["toes", 0.5], ["hand", 0.5], ["toes", 0.5], ["feet", 0.5], ["tummy", 1], ["elbow", 1]],
+        [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["feet", 1], ["belly button", 1], ["tummy", 3]]
+      ]
+    },
+    {
       "id": "twinkle",
       "title": "Twinkle Twinkle Little Bum",
       "emoji": "⭐",
@@ -77,6 +90,58 @@
         [["willy", 1], ["willy", 1], ["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 2]],
         [["armpit", 1], ["armpit", 1], ["willy", 1], ["willy", 1], ["elbow", 1], ["elbow", 1], ["willy", 2]],
         [["thumb", 1], ["thumb", 1], ["bum", 1], ["bum", 1], ["cheek", 1], ["cheek", 1], ["armpit", 2]]
+      ]
+    },
+    {
+      "id": "buns",
+      "title": "Hot Cross Bums",
+      "emoji": "🥯",
+      "bpm": 104,
+      "note": "The easiest one. Three keys: BUM, CHEEK, ARMPIT.",
+      "lines": [
+        [["bum", 1], ["cheek", 1], ["armpit", 2]],
+        [["bum", 1], ["cheek", 1], ["armpit", 2]],
+        [["armpit", 0.5], ["armpit", 0.5], ["armpit", 0.5], ["armpit", 0.5], ["cheek", 0.5], ["cheek", 0.5], ["cheek", 0.5], ["cheek", 0.5]],
+        [["bum", 1], ["cheek", 1], ["armpit", 2]]
+      ]
+    },
+    {
+      "id": "ode",
+      "title": "Ode to Bum",
+      "emoji": "🎻",
+      "bpm": 126,
+      "note": "Beethoven's Ode to Joy, on the same five keys as Jingle Bums.",
+      "lines": [
+        [["bum", 1], ["bum", 1], ["thumb", 1], ["willy", 1], ["willy", 1], ["thumb", 1], ["bum", 1], ["cheek", 1]],
+        [["armpit", 1], ["armpit", 1], ["cheek", 1], ["bum", 1], ["bum", 1.5], ["cheek", 0.5], ["cheek", 2]],
+        [["bum", 1], ["bum", 1], ["thumb", 1], ["willy", 1], ["willy", 1], ["thumb", 1], ["bum", 1], ["cheek", 1]],
+        [["armpit", 1], ["armpit", 1], ["cheek", 1], ["bum", 1], ["cheek", 1.5], ["armpit", 0.5], ["armpit", 2]]
+      ]
+    },
+    {
+      "id": "frere",
+      "title": "Frère Jacques",
+      "emoji": "🔔",
+      "bpm": 116,
+      "note": "Every line comes twice. From TUMMY up to SHOULDERS, with a trip down to WILLY at the end.",
+      "lines": [
+        [["tummy", 1], ["feet", 1], ["toes", 1], ["tummy", 1], ["tummy", 1], ["feet", 1], ["toes", 1], ["tummy", 1]],
+        [["toes", 1], ["hand", 1], ["head", 2], ["toes", 1], ["hand", 1], ["head", 2]],
+        [["head", 0.5], ["shoulders", 0.5], ["head", 0.5], ["hand", 0.5], ["toes", 1], ["tummy", 1], ["head", 0.5], ["shoulders", 0.5], ["head", 0.5], ["hand", 0.5], ["toes", 1], ["tummy", 1]],
+        [["tummy", 1], ["willy", 1], ["tummy", 2], ["tummy", 1], ["willy", 1], ["tummy", 2]]
+      ]
+    },
+    {
+      "id": "birthday",
+      "title": "Happy Birthday",
+      "emoji": "🎂",
+      "bpm": 100,
+      "note": "Starts on WILLY, twice. The big jump in the third line goes up to HEAD.",
+      "lines": [
+        [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["willy", 1], ["tummy", 1], ["belly button", 2]],
+        [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["willy", 1], ["feet", 1], ["tummy", 2]],
+        [["willy", 0.5], ["willy", 0.5], ["head", 1], ["toes", 1], ["tummy", 1], ["belly button", 1], ["elbow", 2]],
+        [["hand", 0.5], ["hand", 0.5], ["toes", 1], ["tummy", 1], ["feet", 1], ["tummy", 2]]
       ]
     },
     {

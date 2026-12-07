@@ -170,7 +170,7 @@ export class Family {
   // Everything recorded, as the text of one file.
   write() {
     return JSON.stringify({
-      what: 'Voices for Head, Shoulders, Knees & Keys',
+      what: 'Voices for Bum Notes',
       version: 1,
       takes: [...this.takes].map(([word, take]) => ({
         word,

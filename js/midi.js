@@ -62,13 +62,13 @@ export class Midi {
 
   // Call from a click. Resolves to an error message, or null.
   async connect() {
-    if (!this.supported) return 'This browser cannot talk to MIDI keyboards. Use Chrome, Edge or Firefox on a computer.';
+    if (!this.supported) return 'This browser cannot talk to MIDI keyboards. Chrome, Edge and Firefox on a computer can. Until then, click the keys or type.';
     try {
       this.access = await navigator.requestMIDIAccess({ sysex: false });
     } catch (err) {
       return window.top !== window
         ? 'MIDI is blocked inside this preview. Open the page at its own address to use the keyboard.'
-        : `MIDI was refused (${err.name}). Allow it in the browser's site settings, then try again.`;
+        : `The browser said no to MIDI (${err.name}). Allow it in the site settings (the icon left of the address), then press Connect.`;
     }
     this.access.onstatechange = () => this.bind();
     this.bind();

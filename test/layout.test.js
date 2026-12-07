@@ -14,7 +14,7 @@ test('every key from C2 to C5 has one body part of its own', () => {
   for (const key of config.keys) assert.ok(key.emoji, `${key.word} has a picture`);
 });
 
-test('every key has a singer', () => {
+test('every key has a robot voice', () => {
   for (const key of config.keys) assert.ok(choir.voiceOf(key.note), `note ${key.note}`);
 });
 
@@ -40,6 +40,24 @@ test('Jingle Bums is Jingle Bells', () => {
   const jingle = config.songs.find((s) => s.id === 'jingle');
   const tune = jingle.lines.flat().map(([word]) => 'CDEFGAB'[[0, 2, 4, 5, 7, 9, 11].indexOf(noteOf(word) % 12)]).join('');
   assert.equal(tune, 'EEEEEEEGCDE' + 'FFFFFEEEE' + 'EDDEDG' + 'EEEEEEEGCDE' + 'FFFFFEEEE' + 'GGFDC');
+});
+
+test('the other songs are the tunes they say they are', () => {
+  const tune = (id) => config.songs.find((s) => s.id === id).lines.flat().map(([word]) => noteOf(word));
+  const G = 43, A = 45, B = 47, c = 48, d = 50, e = 52, f = 53, g = 55, a = 57; // capitals are the bottom octave
+  assert.deepEqual(tune('wish'), [G, c, c, d, c, B, A, A, A, d, d, e, d, c, B, G, G, e, e, f, e, d, c, A, G, G, A, d, B, c]);
+  assert.deepEqual(tune('buns'), [40, 38, 36, 40, 38, 36, 36, 36, 36, 36, 38, 38, 38, 38, 40, 38, 36]);
+  assert.deepEqual(tune('ode').slice(0, 15), [40, 40, 41, 43, 43, 41, 40, 38, 36, 36, 38, 40, 40, 38, 38]);
+  assert.deepEqual(tune('frere'), [c, d, e, c, c, d, e, c, e, f, g, e, f, g, g, a, g, f, e, c, g, a, g, f, e, c, c, G, c, c, G, c]);
+  assert.deepEqual(tune('birthday'), [G, G, A, G, c, B, G, G, A, G, d, c, G, G, g, e, c, B, A, f, f, e, c, d, c]);
+});
+
+test('every song has a name, a picture and a speed', () => {
+  assert.equal(new Set(config.songs.map((s) => s.id)).size, config.songs.length);
+  for (const song of config.songs) {
+    assert.ok(song.title && song.emoji && song.note, song.id);
+    assert.ok(song.bpm >= 60 && song.bpm <= 200, song.id);
+  }
 });
 
 test('notes outside the keyboard fold back onto it', () => {

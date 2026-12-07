@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Head, Shoulders, Knees &amp; Keys</title>
+  <title>Bum Notes</title>
   <meta name="description" content="A keyboard where every key sings a different body part.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎹%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -11,8 +11,8 @@
 <body>
   <div class="start" id="start">
     <div class="start-card">
-      <p class="start-emoji" aria-hidden="true">🙂 🤷 🦵 🦶</p>
-      <h1>Head, Shoulders, Knees <span class="amp">&amp;</span> Keys</h1>
+      <p class="start-emoji" aria-hidden="true">🍑 🎹 👃 🦶</p>
+      <h1 class="logo" aria-label="Bum Notes"><span aria-hidden="true">B</span><span aria-hidden="true">u</span><span aria-hidden="true">m</span> <span aria-hidden="true">N</span><span aria-hidden="true">o</span><span aria-hidden="true">t</span><span aria-hidden="true">e</span><span aria-hidden="true">s</span></h1>
       <p>Every key sings a different body part.</p>
       <button class="big-button" id="startBtn" type="button" autofocus>Start the show</button>
       <p class="start-small">Plug the keyboard in first if you have one. Sound on!</p>
@@ -20,11 +20,23 @@
   </div>
 
   <header class="top">
-    <h1>Head, Shoulders, Knees <span class="amp">&amp;</span> Keys</h1>
+    <div class="brand">
+      <h1 class="logo" aria-label="Bum Notes"><span aria-hidden="true">B</span><span aria-hidden="true">u</span><span aria-hidden="true">m</span> <span aria-hidden="true">N</span><span aria-hidden="true">o</span><span aria-hidden="true">t</span><span aria-hidden="true">e</span><span aria-hidden="true">s</span></h1>
+      <p class="tagline">37 singing keys <span aria-hidden="true">★</span> 16 silly pads</p>
+    </div>
+    <button class="demo" id="demoBtn" type="button" aria-pressed="false" title="Plays the songs by itself. Press again to stop.">
+      <span class="led" aria-hidden="true"></span>
+      <span>Demo</span>
+    </button>
     <div class="midi">
-      <span class="dot" id="midiDot" aria-hidden="true"></span>
-      <span id="midiText">No keyboard yet</span>
-      <button class="button small" id="midiBtn" type="button">Connect keyboard</button>
+      <button class="midi-pill" id="midiBtn" type="button" aria-expanded="false" aria-controls="midiPop">
+        <span class="dot" id="midiDot" aria-hidden="true"></span>
+        <span id="midiText">MIDI</span>
+      </button>
+      <div class="midi-pop" id="midiPop" hidden>
+        <p id="midiSay"></p>
+        <button class="button small" id="midiConnect" type="button">Connect keyboard</button>
+      </div>
     </div>
   </header>
 
@@ -36,25 +48,24 @@
         <span class="big-emoji" id="bigEmoji">🎹</span>
         <span class="big-word" id="bigWord">Press any key</span>
       </div>
-      <div class="singers" id="singers" aria-hidden="true"></div>
     </section>
 
     <section class="keyboard-wrap" aria-label="Keyboard">
       <div class="keyboard" id="keyboard"></div>
     </section>
 
-    <section class="panel">
+    <section class="panel sun">
       <h2>Silly pads</h2>
       <div class="pads" id="pads"></div>
     </section>
 
-    <section class="panel booth" id="booth">
+    <section class="panel pink booth" id="booth">
       <div class="booth-head">
         <h2>Recording booth</h2>
         <p class="booth-count" id="boothCount"></p>
         <button class="button record" id="boothBtn" type="button">🎙️ Open the booth</button>
       </div>
-      <p class="help" id="boothIntro">Swap the robot singers for your own voices. Record a word and it goes on its key, tuned to that key's note. Sing it or just say it.</p>
+      <p class="help" id="boothIntro">Swap the robot voices for your own. Record a word and it goes on its key, tuned to that key's note. Sing it or just say it.</p>
       <div class="booth-live" id="boothLive" hidden>
         <ol class="booth-steps">
           <li><b>Hold</b> a key to hear its note.</li>
@@ -78,7 +89,7 @@
     </section>
 
     <div class="columns">
-      <section class="panel">
+      <section class="panel teal">
         <h2>Song book</h2>
         <div class="tabs" id="songTabs"></div>
         <p class="song-note" id="songNote"></p>
@@ -90,7 +101,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel purple">
       <h2>Box of tricks</h2>
       <div class="tricks">
         <div class="trick">

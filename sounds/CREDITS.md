@@ -9,7 +9,7 @@ mention, but thank you all the same.
 |---|---|---|
 | `airhorn.wav` | [Airhorn](https://freesound.org/people/jacksonacademyashmore/sounds/414208/) | jacksonacademyashmore |
 | `bell.wav` | [Rotating Bicycle Bell](https://freesound.org/people/AntumDeluge/sounds/188032/) | AntumDeluge |
-| `honk.wav` | [Clown_Horn.mp3](https://freesound.org/people/inplay/sounds/251611/) | inplay |
+| `honk.wav` | [Horn 1 (Too-doo Clown).mp3](https://freesound.org/people/FunWithSound/sounds/608085/) | FunWithSound |
 | `whoopee.wav` | [Bad Chili Fart.wav](https://freesound.org/people/deleted_user_1391979/sounds/94989/) | deleted_user_1391979 |
 | `boing.wav` | [Cartoon Boing.wav](https://freesound.org/people/reelworldstudio/sounds/161122/) | reelworldstudio |
 | `whistle.wav` | [FX swanee whistle up.wav](https://freesound.org/people/v0idation/sounds/497092/) | v0idation |
@@ -20,7 +20,7 @@ mention, but thank you all the same.
 | `pop.wav` | [Champagne Cork](https://freesound.org/people/KenRT/sounds/392624/) | KenRT |
 | `pew.wav` | [Retro, Laser Shot 01.wav](https://freesound.org/people/LilMati/sounds/413057/) | LilMati |
 | `tada.wav` | [Tada Fanfare A](https://freesound.org/people/plasterbrain/sounds/397355/) | plasterbrain |
-| `quack.wav` | [single quack from a duck](https://freesound.org/people/Mikes-MultiMedia/sounds/418509/) | Mikes-MultiMedia |
+| `quack.wav` | [Duck Quacking Loudly Three Times](https://freesound.org/people/OwennewO/sounds/719114/) | OwennewO |
 | `splat.wav` | [Cartoon Fall](https://freesound.org/people/plasterbrain/sounds/395443/) | plasterbrain |
 | `splat.wav` | [Explosion](https://freesound.org/people/FlashTrauma/sounds/398283/) | FlashTrauma |
 | `robot.wav` | [Robot Voice: Does Not Compute](https://freesound.org/people/mooncubedesign/sounds/342260/) | mooncubedesign |

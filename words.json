@@ -17,7 +17,7 @@
     { "note": 44, "word": "arms", "emoji": "🦾" },
     { "note": 45, "word": "elbow", "emoji": "💪" },
     { "note": 46, "word": "hair", "emoji": "💇" },
-    { "note": 47, "word": "belly button", "emoji": "🔘" },
+    { "note": 47, "word": "nipple", "emoji": "🔘" },
 
     { "note": 48, "word": "tummy", "emoji": "😋" },
     { "note": 49, "word": "heel", "emoji": "👠" },
@@ -71,10 +71,10 @@
       "bpm": 116,
       "note": "Starts on WILLY and keeps coming back to it. Seven white keys, from WILLY up to HAND.",
       "lines": [
-        [["willy", 1], ["tummy", 1], ["tummy", 0.5], ["feet", 0.5], ["tummy", 0.5], ["belly button", 0.5], ["elbow", 1], ["elbow", 1]],
-        [["elbow", 1], ["feet", 1], ["feet", 0.5], ["toes", 0.5], ["feet", 0.5], ["tummy", 0.5], ["belly button", 1], ["willy", 1]],
+        [["willy", 1], ["tummy", 1], ["tummy", 0.5], ["feet", 0.5], ["tummy", 0.5], ["nipple", 0.5], ["elbow", 1], ["elbow", 1]],
+        [["elbow", 1], ["feet", 1], ["feet", 0.5], ["toes", 0.5], ["feet", 0.5], ["tummy", 0.5], ["nipple", 1], ["willy", 1]],
         [["willy", 1], ["toes", 1], ["toes", 0.5], ["hand", 0.5], ["toes", 0.5], ["feet", 0.5], ["tummy", 1], ["elbow", 1]],
-        [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["feet", 1], ["belly button", 1], ["tummy", 3]]
+        [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["feet", 1], ["nipple", 1], ["tummy", 3]]
       ]
     },
     {
@@ -138,9 +138,9 @@
       "bpm": 100,
       "note": "Starts on WILLY, twice. The big jump in the third line goes up to HEAD.",
       "lines": [
-        [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["willy", 1], ["tummy", 1], ["belly button", 2]],
+        [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["willy", 1], ["tummy", 1], ["nipple", 2]],
         [["willy", 0.5], ["willy", 0.5], ["elbow", 1], ["willy", 1], ["feet", 1], ["tummy", 2]],
-        [["willy", 0.5], ["willy", 0.5], ["head", 1], ["toes", 1], ["tummy", 1], ["belly button", 1], ["elbow", 2]],
+        [["willy", 0.5], ["willy", 0.5], ["head", 1], ["toes", 1], ["tummy", 1], ["nipple", 1], ["elbow", 2]],
         [["hand", 0.5], ["hand", 0.5], ["toes", 1], ["tummy", 1], ["feet", 1], ["tummy", 2]]
       ]
     },

@@ -61,7 +61,7 @@ colour of their key.
 
 | | C | C♯ | D | D♯ | E | F | F♯ | G | G♯ | A | A♯ | B |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Bottom** (C2) | finger | bones | cheek | ribs | **bum** | thumb | legs | **willy** | arms | elbow | hair | belly button |
+| **Bottom** (C2) | finger | bones | cheek | ribs | **bum** | thumb | legs | **willy** | arms | elbow | hair | nipple |
 | **Middle** (C3) | tummy | heel | feet | ankle | **toes** | hand | **knees** | **head** | neck | **shoulders** | eyebrow | armpit |
 | **Top** (C4) | **eyes** | wrist | tongue | lips | **ears** | nostril | chin | **nose** | nails | **mouth** | brain | teeth |
 
@@ -95,12 +95,12 @@ picked. Press it again to stop. You can play along while it goes.
 | Song | Keys | What comes out |
 |---|---|---|
 | Jingle Bums | the five lowest white keys | Bum bum bum, bum bum bum, bum willy finger cheek bum… |
-| We Wish You a Merry Christmas | seven white keys, from G | Willy, tummy tummy feet tummy belly button, elbow elbow elbow… |
+| We Wish You a Merry Christmas | seven white keys, from G | Willy, tummy tummy feet tummy nipple, elbow elbow elbow… |
 | Twinkle Twinkle Little Bum | the six lowest white keys | Finger finger willy willy elbow elbow willy… |
 | Hot Cross Bums | the three lowest white keys | Bum cheek finger, bum cheek finger… |
 | Ode to Bum | the five lowest white keys | Bum bum thumb willy, willy thumb bum cheek… |
 | Frère Jacques | from the middle C up | Tummy feet toes tummy, tummy feet toes tummy, toes hand head… |
-| Happy Birthday | from G in the bottom octave | Willy willy elbow willy tummy belly button… |
+| Happy Birthday | from G in the bottom octave | Willy willy elbow willy tummy nipple… |
 | Head, Shoulders, Knees and Toes | middle and top octaves | Head, shoulders, knees, hand, toes, knees, hand, toes… |
 
 Songs live in `words.json` as lists of `[word, beats]`. To add one, find the
@@ -236,7 +236,7 @@ pip install -r tools/requirements.txt
 ```
 
 ```bash
-python tools/make_voices.py --only "belly button" bum
+python tools/make_voices.py --only nipple bum
 ```
 
 ```bash

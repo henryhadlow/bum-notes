@@ -49,7 +49,7 @@ def src(sound, user, user_id, title, gain=1.0, tempo=1.0):
 SOUNDS = {
     'airhorn': {'parts': [src(414208, 'jacksonacademyashmore', 6938106, 'Airhorn')]},
     'bell': {'parts': [src(188032, 'AntumDeluge', 3403708, 'Rotating Bicycle Bell')]},
-    'honk': {'parts': [src(251611, 'inplay', 2459595, 'Clown_Horn.mp3')]},
+    'honk': {'parts': [src(608085, 'FunWithSound', 6456158, 'Horn 1 (Too-doo Clown).mp3')]},
     'whoopee': {'parts': [src(94989, 'deleted_user_1391979', 1391979, 'Bad Chili Fart.wav')], 'head': 0.2},
     'boing': {'parts': [src(161122, 'reelworldstudio', 2750714, 'Cartoon Boing.wav')]},
     'whistle': {'parts': [src(497092, 'v0idation', 942821, 'FX swanee whistle up.wav')]},
@@ -60,7 +60,7 @@ SOUNDS = {
     'pop': {'parts': [src(392624, 'KenRT', 5440319, 'Champagne Cork')]},
     'pew': {'parts': [src(413057, 'LilMati', 6142149, 'Retro, Laser Shot 01.wav')], 'repeat': 2, 'gap': -0.12},
     'tada': {'parts': [src(397355, 'plasterbrain', 4284968, 'Tada Fanfare A')]},
-    'quack': {'parts': [src(418509, 'Mikes-MultiMedia', 5632532, 'single quack from a duck')]},
+    'quack': {'parts': [src(719114, 'OwennewO', 11244040, 'Duck Quacking Loudly Three Times')]},
     'splat': {'parts': [src(395443, 'plasterbrain', 4284968, 'Cartoon Fall', gain=0.4, tempo=1.5),
                         src(398283, 'FlashTrauma', 2351866, 'Explosion')], 'gap': -0.05, 'keep': 3.6},
     'robot': {'parts': [src(342260, 'mooncubedesign', 5426702, 'Robot Voice: Does Not Compute')]},

@@ -334,7 +334,6 @@ const guide = {
     for (const node of keyEls.values()) node.classList.remove('next');
     const step = this.steps[this.pos];
     if (this.state === 'turn' && step) keyEls.get(step.note).classList.add('next');
-    if (step && this.state !== 'idle') step.chip.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   },
 
   start(state, medley = false) {

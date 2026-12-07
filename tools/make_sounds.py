@@ -33,33 +33,34 @@ RATE = 44100
 AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 
 
-def src(sound, user, user_id, title, gain=1.0):
-    return {'id': sound, 'user': user, 'user_id': user_id, 'title': title, 'gain': gain}
+def src(sound, user, user_id, title, gain=1.0, tempo=1.0):
+    return {'id': sound, 'user': user, 'user_id': user_id, 'title': title, 'gain': gain, 'tempo': tempo}
 
 
 # pad id -> the recordings it is made of, in order, and how to cut them.
 #   keep:   longest it may run, in seconds (faded out at the end)
 #   repeat: play it this many times
 #   gain (on a recording): how loud it is next to the others it is joined to
+#   tempo (on a recording): 1.5 plays it half as fast again, at the same pitch
 #   gap:    seconds between repeats, or between one recording and the next
 #           (negative overlaps them)
 SOUNDS = {
     'airhorn': {'parts': [src(414208, 'jacksonacademyashmore', 6938106, 'Airhorn')]},
     'bell': {'parts': [src(188032, 'AntumDeluge', 3403708, 'Rotating Bicycle Bell')]},
     'honk': {'parts': [src(251611, 'inplay', 2459595, 'Clown_Horn.mp3')]},
-    'whoopee': {'parts': [src(398284, 'FlashTrauma', 2351866, 'Whoopee Cushion')]},
+    'whoopee': {'parts': [src(94989, 'deleted_user_1391979', 1391979, 'Bad Chili Fart.wav')]},
     'boing': {'parts': [src(161122, 'reelworldstudio', 2750714, 'Cartoon Boing.wav')]},
     'whistle': {'parts': [src(497092, 'v0idation', 942821, 'FX swanee whistle up.wav')]},
-    'trombone': {'parts': [src(175409, 'kirbydx', 1326576, 'wah wah sad trombone.wav')]},
+    'trombone': {'parts': [src(175409, 'kirbydx', 1326576, 'wah wah sad trombone.wav', tempo=1.5)]},
     'badum': {'parts': [src(713649, 'Vein_Adams', 14535773, 'Musical, Percussion, Drums, Ba-Dum-Tss')]},
     'neenaw': {'parts': [src(465700, 'Breviceps', 9159316, 'German fire engine')], 'keep': 3.2},
     'cuckoo': {'parts': [src(517781, 'SamuelGremaud', 8031303, 'CUCKOO - 2')]},
-    'pop': {'parts': [src(202230, 'deraj', 3725006, 'Pop sound')]},
+    'pop': {'parts': [src(392624, 'KenRT', 5440319, 'Champagne Cork')]},
     'pew': {'parts': [src(413057, 'LilMati', 6142149, 'Retro, Laser Shot 01.wav')], 'repeat': 2, 'gap': -0.12},
     'tada': {'parts': [src(397355, 'plasterbrain', 4284968, 'Tada Fanfare A')]},
     'quack': {'parts': [src(418509, 'Mikes-MultiMedia', 5632532, 'single quack from a duck')]},
-    'splat': {'parts': [src(395443, 'plasterbrain', 4284968, 'Cartoon Fall', gain=0.45),
-                        src(55234, 'SlykMrByches', 664701, 'Splattt.mp3')], 'gap': -0.05},
+    'splat': {'parts': [src(395443, 'plasterbrain', 4284968, 'Cartoon Fall', gain=0.4, tempo=1.5),
+                        src(398283, 'FlashTrauma', 2351866, 'Explosion')], 'gap': -0.05, 'keep': 3.6},
     'robot': {'parts': [src(342260, 'mooncubedesign', 5426702, 'Robot Voice: Does Not Compute')]},
 }
 
@@ -76,7 +77,8 @@ def fetch(part):
         url = f"https://cdn.freesound.org/previews/{part['id'] // 1000}/{part['id']}_{part['user_id']}-hq.mp3"
         subprocess.run(['curl', '-sfL', '-A', AGENT, '-o', str(path), url], check=True)
         time.sleep(0.3)
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(RATE),
+    faster = ['-filter:a', f"atempo={part['tempo']}"] if part.get('tempo', 1.0) != 1.0 else []
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), *faster, '-ac', '1', '-ar', str(RATE),
                           '-f', 'f32le', '-'], check=True, capture_output=True).stdout
     x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
     # Take out rumble and hum from below anything these sounds need.
@@ -169,7 +171,8 @@ def credits():
         '',
         'The files were trimmed and levelled by `tools/make_sounds.py`. Two are',
         'put together: `pew.wav` is one laser shot played twice, and `splat.wav`',
-        'is the falling whistle followed by the splat.',
+        'is the falling whistle followed by the explosion. The whistle and the',
+        'sad trombone are played half as fast again as they were recorded.',
         '',
     ]
     (OUT / 'CREDITS.md').write_text('\n'.join(lines))

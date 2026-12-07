@@ -86,7 +86,7 @@ Sixteen real recordings:
 
 | Pads 1–8 | Pads 9–16 |
 |---|---|
-| Air horn, bike bell, clown horn, whoopee cushion, boing, slide whistle, sad trombone, ba-dum tss | Nee-naw, cuckoo, pop, pew pew, ta-da, quack, wheee… splat, robot |
+| Air horn, bike bell, clown horn, fart, boing, slide whistle, sad trombone, ba-dum tss | Nee-naw, cuckoo, champagne cork, pew pew, ta-da, quack, wheee… boom, robot |
 
 Each one was given to the public domain (Creative Commons 0) by the person
 who recorded it, on [Freesound](https://freesound.org).

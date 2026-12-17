@@ -174,6 +174,8 @@ h1, h2, h3, p { margin: 0; }
   cursor: pointer;
 }
 .demo:active, .demo.on { transform: translateY(4px); box-shadow: 0 2px 0 var(--red-deep); }
+/* Switched on, it gives a quick waggle that settles like a spring. */
+.demo.on { animation: waggle 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 .led { width: 12px; height: 12px; border-radius: 50%; background: #6d1520; border: 2px solid var(--ink); }
 .demo.on .led { background: #8dff6b; box-shadow: 0 0 9px 2px #8dff6b; animation: blink 0.6s steps(2, jump-none) infinite; }
 
@@ -597,10 +599,18 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
 @keyframes beckon { from { box-shadow: inset 0 0 0 3px var(--tone); } to { box-shadow: inset 0 0 0 8px var(--tone); } }
 @keyframes nod { from { transform: translateY(0); } to { transform: translateY(6px); } }
 @keyframes throb { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes waggle {
+  0% { transform: translateY(4px) rotate(0) scale(1); }
+  18% { transform: translateY(4px) rotate(-8deg) scale(1.08); }
+  40% { transform: translateY(4px) rotate(6deg) scale(1.06); }
+  62% { transform: translateY(4px) rotate(-3.5deg) scale(1.03); }
+  82% { transform: translateY(4px) rotate(1.5deg) scale(1.01); }
+  100% { transform: translateY(4px) rotate(0) scale(1); }
+}
 @keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .big.pop, .key.next, .key.next::before, .button.record.recording, .demo.on .led { animation: none; }
+  .big.pop, .key.next, .key.next::before, .button.record.recording, .demo.on, .demo.on .led { animation: none; }
   .key.next { box-shadow: inset 0 0 0 6px var(--tone); }
   .confetti { display: none; }
 }

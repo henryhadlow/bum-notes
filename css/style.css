@@ -92,7 +92,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .start-card {
-  max-width: 520px;
+  max-width: 580px;
   padding: 30px 28px 28px;
   text-align: center;
   background: var(--card);
@@ -120,6 +120,12 @@ h1, h2, h3, p { margin: 0; }
   cursor: pointer;
 }
 .big-button:active { transform: translateY(4px); box-shadow: 0 1px 0 #d9a400; }
+
+/* Two ways in: the red one is the Demo button again, the yellow one is you. */
+.start-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 16px; margin-top: 22px; }
+.start-buttons .big-button { margin-top: 0; font-size: clamp(19px, 4.6vw, 24px); padding: 15px 26px; white-space: nowrap; }
+.big-button.demo-first { color: #fff; background: var(--red); box-shadow: 0 5px 0 var(--red-deep); }
+.big-button.demo-first:active { box-shadow: 0 1px 0 var(--red-deep); }
 
 /* ---- top bar ---- */
 

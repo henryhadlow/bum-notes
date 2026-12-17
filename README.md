@@ -20,8 +20,8 @@ There is nothing to build or install.
 python3 -m http.server 8080
 ```
 
-Then open <http://localhost:8080> in Chrome or Edge and press **Start the
-show**. (Opening `index.html` straight from disk does not work: browsers will
+Then open <http://localhost:8080> in Chrome or Edge and press **Give me a
+demo** to watch it play itself or **Let me play** to get on with it. (Opening `index.html` straight from disk does not work: browsers will
 not load the scripts or sounds from `file://`.)
 
 ### On the web
@@ -193,7 +193,7 @@ The booth needs the page to be on `https://` or `localhost`, like MIDI does.
 
 ## Using the MiniLab 37
 
-Plug it in, open the page, press **Start the show** and allow MIDI when the
+Plug it in, open the page, press **Let me play** and allow MIDI when the
 browser asks. This is what the page expects:
 
 | On the keyboard | Does |

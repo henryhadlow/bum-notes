@@ -834,11 +834,16 @@ guide.build();
 setMode('parts');
 showMidi();
 
-$('#startBtn').addEventListener('click', async () => {
+// The first screen: watch it play itself, or get straight on with it.
+async function begin(withDemo) {
   $('#start').hidden = true;
   await sound.unlock();
   connectMidi(); // if it cannot, the light in the corner says why when clicked
-});
+  if (withDemo) guide.start('demo', true);
+}
+
+$('#startDemoBtn').addEventListener('click', () => begin(true));
+$('#startBtn').addEventListener('click', () => begin(false));
 
 // For poking around in the console.
 window.hskk = { sound, choir, family, booth, shelf, midi, guide, game, noteOn, noteOff, hitPad };

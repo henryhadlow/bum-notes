@@ -537,6 +537,9 @@ body.learning .waiting { outline: 4px solid var(--red) !important; animation: th
 output { min-width: 2ch; text-align: center; font-weight: 800; font-size: 18px; }
 kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }
 
+.polite { text-align: center; font-size: 14px; color: var(--soft); }
+.polite a { font-weight: 800; color: var(--ink); }
+
 /* ---- recording booth ---- */
 
 .booth-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }

@@ -179,7 +179,7 @@ h1, h2, h3, p { margin: 0; }
 .led { width: 12px; height: 12px; border-radius: 50%; background: #6d1520; border: 2px solid var(--ink); }
 .demo.on .led { background: #8dff6b; box-shadow: 0 0 9px 2px #8dff6b; animation: blink 0.6s steps(2, jump-none) infinite; }
 
-/* The way out to Loudmouth, for when the grandparents are listening. */
+/* The way out to Moozart, for when the grandparents are listening. */
 .polite { text-decoration: none; white-space: nowrap; }
 .start-polite { margin-top: 26px; padding-top: 16px; border-top: 2px dashed var(--lip); }
 .start-polite a { font-weight: 800; color: var(--ink); text-underline-offset: 3px; }
